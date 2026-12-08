@@ -21,6 +21,7 @@ import CardRow from "../../components/common/CardRow";
 import ClassTimesLink from "../../components/common/ClassTimesLink";
 import { durationsForType, popularFlags, featuresFor, liveOfferPercent } from "../../utils/packages";
 import OfferCountdown from "../../components/common/OfferCountdown";
+import LimitedPackages from "../../components/common/LimitedPackages";
 
 const packageLabels = {
   dietplan: "Customized Dietplan",
@@ -46,6 +47,8 @@ const cardTypeLabels = {
 
 const Plans = () => {
   const [plans, setPlans] = useState([]);
+  // Limited-time packages get their own section, outside the duration cards.
+  const [limitedPlans, setLimitedPlans] = useState([]);
   const [loading, setLoading] = useState(true);
   const [checkingOutDuration, setCheckingOutDuration] = useState(null);
   const [error, setError] = useState("");
@@ -92,7 +95,8 @@ const Plans = () => {
     const fetchPlans = async () => {
       try {
         const res = await api.get("/plans/public");
-        setPlans(res.data);
+        setPlans(res.data.filter((p) => !p.is_limited));
+        setLimitedPlans(res.data.filter((p) => p.is_limited));
       } catch (err) {
         console.error(err);
       } finally {
@@ -225,6 +229,28 @@ const Plans = () => {
     const planIds = selection.map((p) => p._id);
     const amountLabel = format(total);
     setManualPayFor({ duration, planIds, amountLabel });
+  };
+
+  const handleLimitedCheckout = (plan) => {
+    setError("");
+    setCheckingOutDuration(`limited-${plan._id}`);
+    trackEvent("checkout_started", "/plans", {
+      type: plan.product_type,
+      duration: plan.duration_days,
+      limited: true,
+    });
+    startCheckout([plan._id]);
+  };
+
+  const handleLimitedManualPay = (plan, total) => {
+    setManualPayFor({
+      duration: plan.duration_days,
+      planIds: [plan._id],
+      amountLabel: format(total),
+      itemLabel: `${plan.offer_title || "Limited Offer"} — ${
+        packageLabels[plan.product_type]
+      } (${plan.duration_days} Days)`,
+    });
   };
 
   const durations = durationsForType(plans, selectedType);
@@ -482,6 +508,20 @@ const Plans = () => {
           <p className="text-red-500 text-center text-sm mb-8">{error}</p>
         )}
 
+        {!loading && (
+          <LimitedPackages
+            className="mb-14"
+            plans={limitedPlans}
+            getPrice={getPlanPrice}
+            format={format}
+            payLabel={payLabel}
+            checkingOutKey={checkingOutDuration}
+            onPay={handleLimitedCheckout}
+            manualMethods={manualMethods}
+            onManualPay={handleLimitedManualPay}
+          />
+        )}
+
         <OfferCountdown className="mb-6" onEnded={() => setOfferEnded((n) => n + 1)} />
 
         {!loading && (
@@ -550,7 +590,10 @@ const Plans = () => {
               type="package"
               planIds={manualPayFor.planIds}
               couponCode={appliedCoupon?.code}
-              itemLabel={`${packageLabels[selectedType]} (${manualPayFor.duration} Days)`}
+              itemLabel={
+                manualPayFor.itemLabel ||
+                `${packageLabels[selectedType]} (${manualPayFor.duration} Days)`
+              }
               amountLabel={manualPayFor.amountLabel}
               currencyCode={currency.code}
             />

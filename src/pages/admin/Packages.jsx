@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Pencil, Trash2, Plus, Star } from "lucide-react";
+import { Pencil, Trash2, Plus, Star, Timer } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "../../services/api";
 import Card from "../../components/common/Card";
@@ -16,6 +16,44 @@ const emptyForm = {
   diet_plans_included: "",
   features: "",
   is_popular: false,
+  is_limited: false,
+  offer_title: "",
+  compare_at_price: "",
+  available_from: "",
+  available_until: "",
+};
+
+// <input type="datetime-local"> wants local time as "YYYY-MM-DDTHH:mm".
+const toLocalInput = (date) => {
+  if (!date) return "";
+  const d = new Date(date);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(
+    d.getHours(),
+  )}:${pad(d.getMinutes())}`;
+};
+
+// Quick picks for how long a limited-time offer runs, starting now.
+const offerLengths = [1, 2, 3, 7];
+
+const formatWhen = (date) =>
+  new Date(date).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+// Live / Starts later / Ended, for the admin's list.
+const limitedStatus = (plan) => {
+  const now = Date.now();
+  if (plan.available_from && new Date(plan.available_from).getTime() > now) {
+    return { label: "Scheduled", className: "bg-brand-blue-pale text-brand-blue" };
+  }
+  if (!plan.available_until || new Date(plan.available_until).getTime() <= now) {
+    return { label: "Ended — hidden", className: "bg-gray-200 text-gray-600" };
+  }
+  return { label: "Live now", className: "bg-green-100 text-green-700" };
 };
 
 const productTypes = [
@@ -76,8 +114,17 @@ const Packages = () => {
     fetchData();
   }, []);
 
-  const openAddModal = (productType = "dietplan") => {
-    setFormData({ ...emptyForm, product_type: productType });
+  const openAddModal = (productType = "dietplan", limited = false) => {
+    const now = new Date();
+    setFormData({
+      ...emptyForm,
+      product_type: productType,
+      ...(limited && {
+        is_limited: true,
+        available_from: toLocalInput(now),
+        available_until: toLocalInput(new Date(now.getTime() + 3 * 86400000)),
+      }),
+    });
     setEditingId(null);
     setIsModalOpen(true);
   };
@@ -90,6 +137,11 @@ const Packages = () => {
       diet_plans_included: plan.diet_plans_included || "",
       features: (plan.features || []).join("\n"),
       is_popular: !!plan.is_popular,
+      is_limited: !!plan.is_limited,
+      offer_title: plan.offer_title || "",
+      compare_at_price: plan.compare_at_price ?? "",
+      available_from: toLocalInput(plan.available_from),
+      available_until: toLocalInput(plan.available_until),
     });
     setEditingId(plan._id);
     setIsModalOpen(true);
@@ -115,7 +167,21 @@ const Packages = () => {
         .split("\n")
         .map((f) => f.trim())
         .filter(Boolean),
-      is_popular: formData.is_popular,
+      is_popular: formData.is_limited ? false : formData.is_popular,
+      is_limited: formData.is_limited,
+      offer_title: formData.is_limited ? formData.offer_title.trim() : "",
+      compare_at_price:
+        formData.is_limited && formData.compare_at_price !== ""
+          ? Number(formData.compare_at_price)
+          : null,
+      available_from:
+        formData.is_limited && formData.available_from
+          ? new Date(formData.available_from).toISOString()
+          : null,
+      available_until:
+        formData.is_limited && formData.available_until
+          ? new Date(formData.available_until).toISOString()
+          : null,
     };
     setSaving(true);
     try {
@@ -165,19 +231,115 @@ const Packages = () => {
         >
           Packages
         </motion.h1>
-        <Button onClick={() => openAddModal()}>
-          <span className="flex items-center gap-2">
-            <Plus size={16} /> Add Package
-          </span>
-        </Button>
+        <div className="flex flex-wrap gap-2 justify-end">
+          <Button variant="secondary" onClick={() => openAddModal("combo", true)}>
+            <span className="flex items-center gap-2">
+              <Timer size={16} /> Add Limited Offer
+            </span>
+          </Button>
+          <Button onClick={() => openAddModal()}>
+            <span className="flex items-center gap-2">
+              <Plus size={16} /> Add Package
+            </span>
+          </Button>
+        </div>
       </div>
+
+      {!loading && (
+        <div className="mb-10">
+          <div className="flex items-center justify-between gap-4 mb-2">
+            <h2 className="text-lg font-bold text-brand-blue">
+              Limited-Time Offers
+            </h2>
+            <button
+              onClick={() => openAddModal("combo", true)}
+              className="flex items-center gap-1 text-sm font-semibold text-brand-blue-light hover:text-brand-orange rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+            >
+              <Plus size={15} /> Add
+            </button>
+          </div>
+          <p className="text-brand-blue-light text-sm">
+            Any package type, length and price, sold only between the dates you
+            set (e.g. 2–3 days). Shown on the packages page with a
+            &quot;Limited offer&quot; badge and countdown, and hidden
+            automatically when it ends.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
+            {plans.filter((p) => p.is_limited).length === 0 ? (
+              <p className="text-brand-blue-light col-span-full">
+                No limited-time offers yet.
+              </p>
+            ) : (
+              plans
+                .filter((p) => p.is_limited)
+                .sort((a, b) => new Date(b.available_until) - new Date(a.available_until))
+                .map((plan) => {
+                  const status = limitedStatus(plan);
+                  const label = typeLabel(plan.product_type);
+                  return (
+                    <Card key={plan._id}>
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <h3 className="text-brand-blue font-bold text-lg">
+                            {plan.offer_title || `${plan.duration_days} Days Special`}
+                          </h3>
+                          <p className="text-brand-blue-light text-sm">
+                            {label} · {plan.duration_days} Days
+                          </p>
+                        </div>
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${status.className}`}
+                        >
+                          {status.label}
+                        </span>
+                      </div>
+                      <p className="text-brand-blue font-semibold my-2">
+                        ₹{plan.price.toLocaleString("en-IN")}
+                        {plan.compare_at_price ? (
+                          <span className="ml-2 text-brand-blue-light line-through font-normal text-sm">
+                            ₹{plan.compare_at_price.toLocaleString("en-IN")}
+                          </span>
+                        ) : null}
+                      </p>
+                      <p className="text-brand-blue-light text-xs mb-4">
+                        {plan.available_from
+                          ? formatWhen(plan.available_from)
+                          : "From when saved"}{" "}
+                        →{" "}
+                        {plan.available_until
+                          ? formatWhen(plan.available_until)
+                          : "no end set"}
+                      </p>
+                      <div className="flex gap-3">
+                        <button
+                          onClick={() => openEditModal(plan)}
+                          className="text-brand-blue-light hover:text-brand-blue rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                          aria-label={`Edit ${plan.offer_title || "limited offer"} package`}
+                        >
+                          <Pencil size={18} />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(plan, `limited-offer ${label}`)}
+                          className="text-red-400 hover:text-red-600 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                          aria-label={`Delete ${plan.offer_title || "limited offer"} package`}
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </div>
+                    </Card>
+                  );
+                })
+            )}
+          </div>
+        </div>
+      )}
 
       {loading ? (
         <Loader />
       ) : (
         sections.map((section) => {
           const sectionPlans = plans
-            .filter((p) => p.product_type === section.type)
+            .filter((p) => p.product_type === section.type && !p.is_limited)
             .sort((a, b) => a.duration_days - b.duration_days);
           const label = typeLabel(section.type);
 
@@ -258,9 +420,124 @@ const Packages = () => {
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        title={editingId ? "Edit Package" : "Add Package"}
+        title={
+          formData.is_limited
+            ? editingId
+              ? "Edit Limited Offer"
+              : "Add Limited Offer"
+            : editingId
+              ? "Edit Package"
+              : "Add Package"
+        }
       >
         <form onSubmit={handleSubmit} className="space-y-4">
+          <label className="flex items-start gap-2.5 cursor-pointer rounded-lg border border-brand-orange/40 bg-brand-orange/5 p-3">
+            <input
+              type="checkbox"
+              name="is_limited"
+              checked={formData.is_limited}
+              onChange={(e) => {
+                const on = e.target.checked;
+                const now = new Date();
+                setFormData({
+                  ...formData,
+                  is_limited: on,
+                  ...(on &&
+                    !formData.available_until && {
+                      available_from: toLocalInput(now),
+                      available_until: toLocalInput(
+                        new Date(now.getTime() + 3 * 86400000),
+                      ),
+                    }),
+                });
+              }}
+              className="mt-1 accent-brand-orange"
+            />
+            <span className="text-sm text-brand-blue">
+              <span className="font-semibold">Limited-time offer</span>
+              <span className="block text-xs text-brand-blue-light">
+                Sold only between the dates below, with a &quot;Limited
+                offer&quot; badge and countdown on the packages page.
+              </span>
+            </span>
+          </label>
+
+          {formData.is_limited && (
+            <div className="space-y-4 rounded-lg border border-brand-blue-pale p-3">
+              <label className="block">
+                <span className="block text-sm font-semibold text-brand-blue mb-1.5">
+                  Offer name
+                </span>
+                <input
+                  type="text"
+                  name="offer_title"
+                  maxLength={60}
+                  placeholder="e.g. New Year Special"
+                  value={formData.offer_title}
+                  onChange={handleChange}
+                  className={inputClass}
+                />
+              </label>
+
+              <div>
+                <span className="block text-sm font-semibold text-brand-blue mb-1.5">
+                  Runs for
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {offerLengths.map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => {
+                        const start = formData.available_from
+                          ? new Date(formData.available_from)
+                          : new Date();
+                        setFormData({
+                          ...formData,
+                          available_from: toLocalInput(start),
+                          available_until: toLocalInput(
+                            new Date(start.getTime() + d * 86400000),
+                          ),
+                        });
+                      }}
+                      className="px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-blue-pale text-brand-blue hover:bg-brand-blue-pale/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                    >
+                      {d} {d === 1 ? "day" : "days"}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label className="block">
+                  <span className="block text-sm font-semibold text-brand-blue mb-1.5">
+                    Starts
+                  </span>
+                  <input
+                    type="datetime-local"
+                    name="available_from"
+                    value={formData.available_from}
+                    onChange={handleChange}
+                    className={inputClass}
+                  />
+                </label>
+                <label className="block">
+                  <span className="block text-sm font-semibold text-brand-blue mb-1.5">
+                    Ends
+                  </span>
+                  <input
+                    type="datetime-local"
+                    name="available_until"
+                    value={formData.available_until}
+                    onChange={handleChange}
+                    required
+                    className={inputClass}
+                  />
+                </label>
+              </div>
+            </div>
+          )}
+
           <label className="block">
             <span className="block text-sm font-semibold text-brand-blue mb-1.5">
               Package type
@@ -332,6 +609,23 @@ const Packages = () => {
             />
           </label>
 
+          {formData.is_limited && (
+            <label className="block">
+              <span className="block text-sm font-semibold text-brand-blue mb-1.5">
+                Regular price (₹) — optional
+              </span>
+              <input
+                type="number"
+                name="compare_at_price"
+                min={0}
+                placeholder="Shown crossed out, e.g. 3000"
+                value={formData.compare_at_price}
+                onChange={handleChange}
+                className={inputClass}
+              />
+            </label>
+          )}
+
           {(formData.product_type === "dietplan" ||
             formData.product_type === "combo") && (
             <label className="block">
@@ -365,6 +659,7 @@ const Packages = () => {
             />
           </label>
 
+          {!formData.is_limited && (
           <label className="flex items-start gap-2.5 cursor-pointer">
             <input
               type="checkbox"
@@ -381,9 +676,16 @@ const Packages = () => {
               </span>
             </span>
           </label>
+          )}
 
           <Button type="submit" className="w-full" disabled={saving}>
-            {saving ? "Saving..." : editingId ? "Save Changes" : "Add Package"}
+            {saving
+              ? "Saving..."
+              : editingId
+                ? "Save Changes"
+                : formData.is_limited
+                  ? "Add Limited Offer"
+                  : "Add Package"}
           </Button>
         </form>
       </Modal>

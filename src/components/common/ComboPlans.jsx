@@ -199,7 +199,8 @@ const ComboPlans = () => {
   }, [manualMethodsCountry]);
 
   const plans = allPlans
-    .filter((p) => p.product_type === "combo")
+    // Limited-time packages show only in their own section on /plans.
+    .filter((p) => p.product_type === "combo" && !p.is_limited)
     .sort((a, b) => a.duration_days - b.duration_days);
 
   if (loaded && plans.length === 0) return null;
