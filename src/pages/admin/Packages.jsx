@@ -21,6 +21,7 @@ const emptyForm = {
   compare_at_price: "",
   available_from: "",
   available_until: "",
+  show_on_homepage: true,
 };
 
 // <input type="datetime-local"> wants local time as "YYYY-MM-DDTHH:mm".
@@ -142,6 +143,7 @@ const Packages = () => {
       compare_at_price: plan.compare_at_price ?? "",
       available_from: toLocalInput(plan.available_from),
       available_until: toLocalInput(plan.available_until),
+      show_on_homepage: plan.show_on_homepage !== false,
     });
     setEditingId(plan._id);
     setIsModalOpen(true);
@@ -182,6 +184,7 @@ const Packages = () => {
         formData.is_limited && formData.available_until
           ? new Date(formData.available_until).toISOString()
           : null,
+      show_on_homepage: formData.show_on_homepage,
     };
     setSaving(true);
     try {
@@ -285,6 +288,7 @@ const Packages = () => {
                           </h3>
                           <p className="text-brand-blue-light text-sm">
                             {label} · {plan.duration_days} Days
+                            {plan.show_on_homepage !== false && " · On homepage"}
                           </p>
                         </div>
                         <span
@@ -535,6 +539,22 @@ const Packages = () => {
                   />
                 </label>
               </div>
+
+              <label className="flex items-start gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="show_on_homepage"
+                  checked={formData.show_on_homepage}
+                  onChange={handleChange}
+                  className="mt-1 accent-brand-orange"
+                />
+                <span className="text-sm text-brand-blue">
+                  Also show on the homepage
+                  <span className="block text-xs text-brand-blue-light">
+                    Off = packages page only.
+                  </span>
+                </span>
+              </label>
             </div>
           )}
 

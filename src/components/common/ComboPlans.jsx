@@ -19,6 +19,13 @@ import { getErrorMessage } from "../../utils/errors";
 import { trackEvent } from "../../utils/analytics";
 import { popularFlags, featuresFor, liveOfferPercent } from "../../utils/packages";
 import OfferCountdown from "./OfferCountdown";
+import LimitedPackages from "./LimitedPackages";
+
+const TYPE_LABELS = {
+  dietplan: "Customized Dietplan",
+  workout: "Home Workouts",
+  combo: "Both Combined",
+};
 
 // Offer discount only — the coupon field lives on the packages page.
 const priceOf = (plan) =>
@@ -171,7 +178,7 @@ const ComboPlans = () => {
   const [jumpTo, setJumpTo] = useState(null);
   const [, setOfferEnded] = useState(0);
   const [activeCard, setActiveCard] = useState(0);
-  const { format, currency, paymentCountry } = useCurrency();
+  const { format, currency, paymentCountry, payLabel } = useCurrency();
   // Asks "Where are you joining from?" once these prices are on screen.
 
   useEffect(() => {
@@ -203,7 +210,12 @@ const ComboPlans = () => {
     .filter((p) => p.product_type === "combo" && !p.is_limited)
     .sort((a, b) => a.duration_days - b.duration_days);
 
-  if (loaded && plans.length === 0) return null;
+  // Limited-time offers the admin chose to show on the homepage too.
+  const limitedPlans = allPlans.filter(
+    (p) => p.is_limited && p.show_on_homepage !== false,
+  );
+
+  if (loaded && plans.length === 0 && limitedPlans.length === 0) return null;
 
   const popular = popularFlags(plans.map((p) => !!p.is_popular));
 
@@ -225,6 +237,28 @@ const ComboPlans = () => {
     }
   };
 
+  const limitedSection = (
+    <LimitedPackages
+      className="mb-14 md:mb-16"
+      plans={limitedPlans}
+      getPrice={priceOf}
+      format={format}
+      payLabel={payLabel}
+      checkingOutKey={checkingOutId ? `limited-${checkingOutId}` : null}
+      onPay={(plan) => payWithCard(plan)}
+      manualMethods={manualMethods}
+      onManualPay={(plan, total) =>
+        setManualPayFor({
+          plan,
+          amountLabel: format(total),
+          itemLabel: `${plan.offer_title || "Limited Offer"} — ${
+            TYPE_LABELS[plan.product_type]
+          } (${plan.duration_days} Days)`,
+        })
+      }
+    />
+  );
+
   const cardProps = (plan, i, inSlider) => ({
     plan,
     dietplan: featuresFor(allPlans, "dietplan", plan.duration_days),
@@ -242,77 +276,80 @@ const ComboPlans = () => {
   return (
     <section className="py-16 md:py-20">
       <div className="max-w-6xl mx-auto px-6">
-        <motion.h2
-          className="font-display text-2xl md:text-3xl text-brand-blue text-center mb-3"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          DIETPLAN + HOME WORKOUTS
-        </motion.h2>
-        <p className="text-brand-blue/70 text-center max-w-xl mx-auto mb-4">
-          Both combined — your meals and your workouts, planned together in one
-          package.
-        </p>
-        <div className="flex justify-center mb-4">
-          <CurrencySwitcher />
-        </div>
-        <OfferCountdown className="mb-6" onEnded={() => setOfferEnded((n) => n + 1)} />
-        <DurationChips
-          className="mb-8"
-          durations={plans.map((p) => p.duration_days)}
-          activeIndex={activeCard}
-          onSelect={(i) => {
-            setActiveCard(i);
-            setJumpTo({ index: i });
-          }}
-        />
-
-        {/* Tablet and up: a centred row, which becomes a slider with
-            arrows once there are more packages than fit (3 on desktop,
-            2 on tablets) — admins can add any number of durations. */}
-        {!loaded ? (
-          // Card-sized placeholders while the packages load, so everything
-          // below doesn't jump down when they arrive.
-          <div aria-hidden="true">
-            <div className="md:hidden max-w-[311px] h-[440px] mx-auto my-2 rounded-2xl bg-white border border-brand-blue-pale animate-pulse" />
-            <div className="hidden md:flex gap-6 max-w-5xl mx-auto">
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className={`flex-1 h-[440px] rounded-2xl bg-white border border-brand-blue-pale animate-pulse ${i === 2 ? "hidden lg:block" : ""}`}
-                />
-              ))}
-            </div>
-          </div>
-        ) : (
+        {limitedSection}
+        {plans.length > 0 && (
           <>
-            <CardRow
-              jumpTo={jumpTo}
-              className="hidden md:block max-w-5xl mx-auto"
-              items={plans}
-              getKey={(plan) => plan._id}
-              getLabel={(plan) => `the ${plan.duration_days}-day package`}
-              itemName="package"
-              renderItem={(plan, i) => (
-                <PlanCard {...cardProps(plan, i, false)} />
-              )}
+            <motion.h2
+              className="font-display text-2xl md:text-3xl text-brand-blue text-center mb-3"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              DIETPLAN + HOME WORKOUTS
+            </motion.h2>
+            <p className="text-brand-blue/70 text-center max-w-xl mx-auto mb-4">
+              Both combined — your meals and your workouts, planned together in one
+              package.
+            </p>
+            <div className="flex justify-center mb-4">
+              <CurrencySwitcher />
+            </div>
+            <OfferCountdown className="mb-6" onEnded={() => setOfferEnded((n) => n + 1)} />
+            <DurationChips
+              className="mb-8"
+              durations={plans.map((p) => p.duration_days)}
+              activeIndex={activeCard}
+              onSelect={(i) => {
+                setActiveCard(i);
+                setJumpTo({ index: i });
+              }}
             />
 
-            {/* Phones: one card at a time */}
-            <CardSlider
-              jumpTo={jumpTo}
-              onIndexChange={setActiveCard}
-              className="md:hidden"
-              items={plans}
-              getKey={(plan) => plan._id}
-              getLabel={(plan) => `${plan.duration_days}-day package`}
-              itemName="package"
-              renderItem={(plan, i) => (
-                <PlanCard {...cardProps(plan, i, true)} />
-              )}
-            />
-          </>
+            {/* Tablet and up: a centred row, which becomes a slider with
+                arrows once there are more packages than fit (3 on desktop,
+                2 on tablets) — admins can add any number of durations. */}
+            {!loaded ? (
+              // Card-sized placeholders while the packages load, so everything
+              // below doesn't jump down when they arrive.
+              <div aria-hidden="true">
+                <div className="md:hidden max-w-[311px] h-[440px] mx-auto my-2 rounded-2xl bg-white border border-brand-blue-pale animate-pulse" />
+                <div className="hidden md:flex gap-6 max-w-5xl mx-auto">
+                  {[0, 1, 2].map((i) => (
+                    <div
+                      key={i}
+                      className={`flex-1 h-[440px] rounded-2xl bg-white border border-brand-blue-pale animate-pulse ${i === 2 ? "hidden lg:block" : ""}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <>
+                <CardRow
+                  jumpTo={jumpTo}
+                  className="hidden md:block max-w-5xl mx-auto"
+                  items={plans}
+                  getKey={(plan) => plan._id}
+                  getLabel={(plan) => `the ${plan.duration_days}-day package`}
+                  itemName="package"
+                  renderItem={(plan, i) => (
+                    <PlanCard {...cardProps(plan, i, false)} />
+                  )}
+                />
+
+                {/* Phones: one card at a time */}
+                <CardSlider
+                  jumpTo={jumpTo}
+                  onIndexChange={setActiveCard}
+                  className="md:hidden"
+                  items={plans}
+                  getKey={(plan) => plan._id}
+                  getLabel={(plan) => `${plan.duration_days}-day package`}
+                  itemName="package"
+                  renderItem={(plan, i) => (
+                    <PlanCard {...cardProps(plan, i, true)} />
+                  )}
+                />
+            </>
         )}
 
         {/* Onward to every package — Dietplan-only and Home Workouts-only
@@ -324,6 +361,8 @@ const ComboPlans = () => {
             </span>
           </Button>
         </div>
+        </>
+        )}
       </div>
 
       <Modal
@@ -343,7 +382,10 @@ const ComboPlans = () => {
               methods={manualMethods}
               type="package"
               planIds={[manualPayFor.plan._id]}
-              itemLabel={`Both Combined (${manualPayFor.plan.duration_days} Days)`}
+              itemLabel={
+                manualPayFor.itemLabel ||
+                `Both Combined (${manualPayFor.plan.duration_days} Days)`
+              }
               amountLabel={manualPayFor.amountLabel}
               currencyCode={currency.code}
             />
