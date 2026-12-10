@@ -410,9 +410,39 @@ const Profile = () => {
     }
   };
 
-  const handleJoin = (classId) => {
-    const clientId = localStorage.getItem("client_id");
-    window.location.href = `${import.meta.env.VITE_API_URL}/join/class/${classId}?client_id=${clientId}`;
+  // Fetches the class's Zoom link in the background, then opens Zoom. A
+  // dropped connection is retried twice; if it still fails, the client
+  // sees a message and can tap Join again — sending the whole tab to the
+  // server used to leave them on a browser "connection was reset" page.
+  const [joiningClassId, setJoiningClassId] = useState(null);
+  const handleJoin = async (classId) => {
+    if (joiningClassId) return;
+    setJoiningClassId(classId);
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        const res = await api.get(`/join/class/${classId}/link`);
+        window.location.href = res.data.join_url;
+        // Leave the button busy while the browser opens Zoom.
+        setTimeout(() => setJoiningClassId(null), 8000);
+        return;
+      } catch (err) {
+        const status = err.response?.status;
+        // A server not yet updated has no /link address (a plain 404 with
+        // no message) — use the old direct link instead.
+        if (status === 404 && !err.response?.data?.message) {
+          const clientId = localStorage.getItem("client_id");
+          window.location.href = `${import.meta.env.VITE_API_URL}/join/class/${classId}?client_id=${clientId}`;
+          return;
+        }
+        const retryable = !status || status >= 500 || status === 429;
+        if (!retryable || attempt === 3) {
+          toast.error(getErrorMessage(err, "Couldn't open the class"));
+          setJoiningClassId(null);
+          return;
+        }
+        await new Promise((r) => setTimeout(r, attempt * 1500));
+      }
+    }
   };
 
   // Only today's fixed daily classes — "today" in the timezone the client
@@ -493,8 +523,15 @@ const Profile = () => {
         ) : isConducted ? (
           <Button disabled>Class Done</Button>
         ) : (
-          <Button onClick={() => handleJoin(c._id)}>
-            {hasStarted ? "Join Now" : "Join Class"}
+          <Button
+            onClick={() => handleJoin(c._id)}
+            disabled={joiningClassId === c._id}
+          >
+            {joiningClassId === c._id
+              ? "Opening Zoom..."
+              : hasStarted
+                ? "Join Now"
+                : "Join Class"}
           </Button>
         )}
       </Card>

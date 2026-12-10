@@ -17,6 +17,8 @@ const ZoomAccess = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [loadingClasses, setLoadingClasses] = useState(true);
+  const [classesFailed, setClassesFailed] = useState(false);
+  const [classesTry, setClassesTry] = useState(0);
 
   useEffect(() => {
     const fetchClasses = async () => {
@@ -25,14 +27,31 @@ const ZoomAccess = () => {
           `${import.meta.env.VITE_API_URL}/classes/public`,
         );
         setClasses(res.data);
+        setClassesFailed(false);
       } catch (err) {
         console.error(err);
+        setClassesFailed(true);
       } finally {
         setLoadingClasses(false);
       }
     };
     fetchClasses();
-  }, []);
+  }, [classesTry]);
+
+  const retryClasses = () => {
+    setLoadingClasses(true);
+    setClassesTry((n) => n + 1);
+  };
+
+  // "Tue 10 Dec, 7:00 pm" in the visitor's own time.
+  const classTime = (iso) =>
+    new Date(iso).toLocaleString(undefined, {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+    });
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -44,16 +63,26 @@ const ZoomAccess = () => {
     setMessage("");
     setLoading(true);
 
-    try {
-      const res = await axios.post(
-        `${import.meta.env.VITE_API_URL}/join/lookup`,
-        formData,
-      );
-      window.location.href = res.data.join_url;
-    } catch (err) {
-      setError(getErrorMessage(err, "Unable to verify your details"));
-    } finally {
-      setLoading(false);
+    // A dropped connection is retried twice before showing an error.
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        const res = await axios.post(
+          `${import.meta.env.VITE_API_URL}/join/lookup`,
+          formData,
+        );
+        setMessage("Opening Zoom…");
+        window.location.href = res.data.join_url;
+        return;
+      } catch (err) {
+        const status = err.response?.status;
+        const retryable = !status || status >= 500;
+        if (!retryable || attempt === 3) {
+          setError(getErrorMessage(err, "Unable to verify your details"));
+          setLoading(false);
+          return;
+        }
+        await new Promise((r) => setTimeout(r, attempt * 1500));
+      }
     }
   };
 
@@ -73,7 +102,29 @@ const ZoomAccess = () => {
 
       <Card>
         <form onSubmit={handleSubmit} className="space-y-4">
+          {classesFailed && !loadingClasses && (
+            <div
+              role="alert"
+              className="flex items-center justify-between gap-3 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700"
+            >
+              <span>Couldn&apos;t load the classes.</span>
+              <button
+                type="button"
+                onClick={retryClasses}
+                className="font-semibold underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+              >
+                Try again
+              </button>
+            </div>
+          )}
+          <label
+            htmlFor="zoom-class"
+            className="block text-sm font-semibold text-brand-blue mb-1.5"
+          >
+            Class
+          </label>
           <select
+            id="zoom-class"
             name="class_id"
             value={formData.class_id}
             onChange={handleChange}
@@ -82,25 +133,40 @@ const ZoomAccess = () => {
             className="w-full border border-brand-blue-pale rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-orange"
           >
             <option value="">
-              {loadingClasses ? "Loading classes..." : "Select Your Class"}
+              {loadingClasses
+                ? "Loading classes..."
+                : !classesFailed && classes.length === 0
+                  ? "No upcoming classes right now"
+                  : "Select your class"}
             </option>
             {classes.map((c) => (
               <option key={c._id} value={c._id}>
-                {c.type} — {c.trainer_ref?.name} —{" "}
-                {new Date(c.datetime).toLocaleString()}
+                {classTime(c.datetime)} — {c.type}
+                {c.trainer_ref?.name ? ` with ${c.trainer_ref.name}` : ""}
               </option>
             ))}
           </select>
 
+          <label
+            htmlFor="zoom-name"
+            className="block text-sm font-semibold text-brand-blue mb-1.5"
+          >
+            Full name
+          </label>
           <input
+            id="zoom-name"
             type="text"
             name="name"
-            placeholder="Full Name"
+            autoComplete="name"
+            placeholder="As you registered it"
             value={formData.name}
             onChange={handleChange}
             required
             className="w-full border border-brand-blue-pale rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-orange"
           />
+          <p className="text-sm font-semibold text-brand-blue mb-1.5">
+            WhatsApp number
+          </p>
           <PhoneInput
             value={formData.phone_number}
             onChange={(v) => setFormData({ ...formData, phone_number: v })}
@@ -108,11 +174,23 @@ const ZoomAccess = () => {
             hint="Enter the WhatsApp number you registered with."
           />
 
-          {error && <p className="text-red-500 text-sm">{error}</p>}
-          {message && <p className="text-brand-blue text-sm">{message}</p>}
+          {error && (
+            <p role="alert" className="text-red-500 text-sm">
+              {error}
+            </p>
+          )}
+          {message && (
+            <p role="status" className="text-brand-blue text-sm">
+              {message}
+            </p>
+          )}
 
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Verifying..." : "Join Class"}
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={loading || loadingClasses}
+          >
+            {loading ? "Connecting..." : "Join Class"}
           </Button>
         </form>
       </Card>
