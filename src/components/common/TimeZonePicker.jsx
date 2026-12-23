@@ -37,12 +37,12 @@ const TimeZonePicker = ({ className = "", align = "center" }) => {
           ({offsetLabel(timeZone)})
         </span>
       </p>
-      <label className="flex items-center gap-2 text-xs text-brand-blue/70">
+      <label className="flex max-w-full items-center gap-2 text-xs text-brand-blue/70">
         <span>Change:</span>
         <select
           value={isDeviceZone ? "" : timeZone}
           onChange={(e) => setTimeZone(e.target.value || null)}
-          className="max-w-[16rem] border border-brand-blue-pale rounded-full px-3 py-1.5 text-xs text-brand-blue bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange"
+          className="min-w-0 max-w-[16rem] border border-brand-blue-pale rounded-full px-3 py-1.5 text-xs text-brand-blue bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange"
         >
           <option value="">
             My device — {placeName(device)} ({offsetLabel(device)})
