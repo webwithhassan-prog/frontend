@@ -1,10 +1,8 @@
 // Blog posts: in-depth guides for the searches the program pages can't
-// answer on their own ("pcos diet plan", "postpartum weight loss while
-// breastfeeding", "pakistani diet plan for weight loss", "home workout for
-// women"). Research, Oct 2026: the pages ranking for these are 900–2,400
-// word articles with a sample day built from local food, a table of
-// contents and FAQs (Marham, Oladoc, ProPakistani) — almost none are written
-// around desi food for PCOS or for breastfeeding moms, which is the gap.
+// answer on their own ("pcos diet plan", "7 day meal plan for weight loss",
+// "home workout for women"). Fitness Zone is a worldwide platform, so guides
+// are written for every country and background: food people can buy
+// anywhere, and no guide for one country or religion.
 //
 // Rendered by BlogPost and, word for word, into the crawler-readable HTML,
 // BlogPosting and FAQPage data by seo/build.js. Health guidance here stays
@@ -13,76 +11,151 @@
 // content/team.js who reviewed the post, and `reviewed` the date — set only
 // once they actually have; never fill it in for them.
 //
+// `sources` are ids from content/sources.js.
+//
 // Section shape: { heading, paragraphs?, bullets?, table?: { head, rows },
-// note? }.
+// note?, avoid? (bullets are things to avoid: a cross, not a tick) }.
 
 export const posts = [
   {
-    slug: "pcos-diet-plan-desi-food",
-    title:
-      "PCOS Diet Plan for Weight Loss with Desi Food (Sample Day Included)",
-    metaTitle: "PCOS Diet Plan for Weight Loss with Desi Food",
+    slug: "how-to-choose-online-fitness-program-women",
+    title: "How to Choose an Online Fitness Program for Women: A Simple Checklist",
+    metaTitle: "How to Choose an Online Fitness Program",
     description:
-      "What to eat with PCOS or PCOD using everyday Pakistani and Indian food — roti, daal, salan and chai — with simple swaps and a sample day.",
+      "Live classes, recorded videos or an app? Compare online fitness programs for women, what to check before you pay, and the warning signs to avoid.",
+    category: "Home workouts",
+    date: "2026-12-23",
+    updated: "2026-12-23",
+    author: "Fitness Zone Team",
+    program: ["/plans", "Packages"],
+    sources: ["nhsActivity"],
+    intro:
+      "The best online fitness program for you is one you'll still be using in three months. That depends less on the brand and more on the format, the class times, who's teaching and whether it covers food as well as exercise. Fitness Zone runs one of these programs, so we've kept this checklist useful whichever one you choose.",
+    sections: [
+      {
+        heading: "Which type of online program suits you?",
+        table: {
+          head: ["Type", "Good for", "Less good for"],
+          rows: [
+            ["Free videos", "Trying exercise at no cost", "Staying consistent, or knowing what to do next"],
+            ["Workout app", "Exercising at any time, on your own", "Women who need someone expecting them"],
+            ["Live group classes", "Routine, energy and a real trainer", "Very irregular schedules, unless recordings are included"],
+            ["One-to-one coaching", "Injuries or very specific goals", "Smaller budgets"],
+            ["Diet plan with workouts", "Losing weight, where food matters most", "Women who only want exercise"],
+          ],
+        },
+      },
+      {
+        heading: "What to check before you pay",
+        bullets: [
+          "Class times in your own time zone, and whether you get recordings if you miss one.",
+          "Who teaches the classes. If you'd rather train with women, check that every trainer is a woman.",
+          "Who writes the diet plan, and what qualification they have.",
+          "Whether the food plan uses meals you already cook, or relies on powders and supplements.",
+          "The full price, how long it lasts, and the refund policy.",
+          "A real way to contact them, such as WhatsApp or email, and a registered business name.",
+        ],
+      },
+      {
+        heading: "Warning signs",
+        avoid: true,
+        bullets: [
+          "Promises of a fixed amount of weight loss in a few days.",
+          "Very low-calorie diets with no medical supervision.",
+          "Pills, teas or detox products you have to buy as part of the program.",
+          "No refund policy, no address and no named staff.",
+          "Nobody asks about your health, pregnancy or medication before you start.",
+        ],
+      },
+      {
+        heading: "How much exercise should the program include?",
+        paragraphs: [
+          "UK health guidance for adults is at least 150 minutes of moderate activity a week, plus strengthening exercises for all the major muscles on at least two days. A good program gives you a mix of both, with easier versions of each move.",
+        ],
+      },
+      {
+        heading: "Where Fitness Zone fits",
+        paragraphs: [
+          "Fitness Zone is an online program for women, running since 2023. Live group classes last 50–55 minutes, six days a week, and every one is led by a female trainer. There are several class times a day, shown in your time zone, and recordings are provided. Customized diet plans are made by a dietitian from the food you cook at home, with no pills or powders, and you can take classes, a diet plan or both.",
+          "It isn't the right choice if you want to train in person, or if you need medical treatment rather than fitness and nutrition support.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Are online workout classes as good as a gym?",
+        a: "For general fitness and weight loss, they can be, as long as you do them regularly and the exercises get harder over time. A gym is better if you want heavy weights or machines.",
+      },
+      {
+        q: "Do I need equipment for online classes?",
+        a: "Not to start. A mat, a chair and some space are enough for most beginner home workouts.",
+      },
+      {
+        q: "Are live classes better than recorded workouts?",
+        a: "Live classes help if you struggle with motivation, because there's a set time and a trainer. Recorded workouts are more flexible. A program that offers both gives you the most choice.",
+      },
+      {
+        q: "Should I choose a diet plan, workouts or both?",
+        a: "If your main goal is losing weight, start with food or choose both. If you're happy with your weight and want strength and energy, workouts alone can be enough.",
+      },
+    ],
+  },
+
+  {
+    slug: "pcos-diet-plan-weight-loss",
+    title: "PCOS Diet Plan for Weight Loss (Sample Day Included)",
+    metaTitle: "PCOS Diet Plan for Weight Loss: What to Eat",
+    description:
+      "What to eat with PCOS or PCOD using ordinary home-cooked food: five simple rules, easy swaps, a sample day and the myths you can safely ignore.",
     category: "PCOS & PCOD",
     date: "2026-10-22",
-    updated: "2026-10-22",
+    updated: "2026-12-23",
     author: "Fitness Zone Team",
-    reviewedBy: "sobia-sadia",
-    reviewed: "2026-10-22",
     program: ["/pcos-diet-plan", "PCOS, PCOD & thyroid diet plan"],
+    sources: ["nhsPcos", "whoPcos", "pcosReview"],
     intro:
-      "You don't need imported superfoods or a diet that bans roti to manage PCOS. Most women with PCOS can make real progress with the food already cooked at home — by changing what goes on the plate, how much, and when. This guide shows how, using desi food.",
+      "You don't need expensive superfoods or a diet that bans bread and rice to manage PCOS. Most women with PCOS can make real progress with the food already cooked at home — by changing what goes on the plate, how much, and when. This guide shows how, whatever cuisine you cook.",
     sections: [
       {
         heading: "Why diet matters so much with PCOS",
         paragraphs: [
-          "Many women with PCOS (polycystic ovary syndrome, often called PCOD in South Asia) have insulin resistance: the body needs more insulin than usual to handle the sugar from food. Higher insulin can push the ovaries to make more androgens, which is linked to irregular periods, acne, unwanted hair and weight that's hard to shift — especially around the belly.",
+          "Many women with PCOS (polycystic ovary syndrome, also called PCOD, and now renamed PMOS by the NHS) have insulin resistance: the body needs more insulin than usual to handle the sugar from food. Higher insulin can push the ovaries to make more androgens, which is linked to irregular periods, acne, unwanted hair and weight that's hard to shift — especially around the belly.",
           "The encouraging part is how little it can take. Losing around 5–10% of your body weight — 4 to 8 kg for someone who weighs 80 kg — is widely reported to improve periods, insulin levels and other symptoms. You don't have to reach a 'perfect' weight to feel the difference.",
         ],
       },
       {
         heading: "The five rules that matter most",
         bullets: [
-          "Protein at every meal — eggs, daal, chana, chicken, fish, yogurt or paneer. Protein keeps you full and slows the rise in blood sugar.",
-          "Fibre before refined carbs — fill half the plate with sabzi or salad, and choose chakki atta over maida.",
-          "Smaller portions of rice and roti, not zero — one roti or a small cup of rice with plenty of daal and sabzi works for most people.",
-          "Drink your calories less — sugar in chai, cold drinks, packaged juice and sweet lassi add up fast.",
+          "Protein at every meal — eggs, chicken, fish, beans, lentils, tofu or yogurt. Protein keeps you full and slows the rise in blood sugar.",
+          "Fibre before refined carbs — fill half the plate with vegetables or salad, and choose wholegrain over white flour.",
+          "Smaller portions of bread, rice and pasta, not zero — about a quarter of the plate works for most people.",
+          "Drink fewer calories — sugar in tea and coffee, soft drinks and packaged juice add up fast.",
           "Eat at regular times — long gaps followed by a big dinner make cravings and blood sugar swings worse.",
         ],
       },
       {
-        heading: "Easy desi swaps",
+        heading: "Easy food swaps",
         paragraphs: [
           "Small swaps you repeat every day beat a strict diet you abandon after a week.",
         ],
         table: {
           head: ["Instead of", "Try"],
           rows: [
+            ["White bread or pastries", "Wholegrain bread, with an egg or yogurt"],
             [
-              "Maida naan or paratha",
-              "One chakki atta roti, or roti with an egg",
+              "A full plate of white rice or pasta",
+              "A small portion with extra vegetables and protein",
             ],
+            ["Two sugars in tea or coffee", "Cut down half a spoon at a time"],
             [
-              "A full plate of white rice",
-              "A small cup of rice with extra daal and sabzi",
+              "Crisps and fried snacks",
+              "Roasted chickpeas or a small handful of nuts",
             ],
+            ["Packaged juice", "A whole fruit — apple, orange, pear or berries"],
+            ["Biscuits with tea", "Tea on its own, or with a few almonds"],
             [
-              "Chai with two spoons of sugar",
-              "Cut down half a spoon at a time",
-            ],
-            [
-              "Samosa, pakora or nimko",
-              "Roasted chana or a small handful of nuts",
-            ],
-            ["Packaged juice", "A whole fruit — guava, apple, orange or pear"],
-            [
-              "Biscuits or rusk with chai",
-              "Chai on its own, or with a few almonds",
-            ],
-            [
-              "Salan floating in oil",
-              "The same salan with a measured spoon or two of oil",
+              "Food cooked in a lot of oil",
+              "The same dish with a measured spoon or two of oil",
             ],
           ],
         },
@@ -97,17 +170,17 @@ export const posts = [
           rows: [
             [
               "Breakfast",
-              "Two-egg omelette with onion, tomato and spinach, plus one small chakki atta roti — or daliya cooked in milk with a few nuts",
+              "Two-egg omelette with tomato and spinach and one slice of wholegrain toast — or oats cooked in milk with a few nuts",
             ],
-            ["Mid-morning", "One fruit (guava or apple) and 5–6 almonds"],
+            ["Mid-morning", "One fruit and 5–6 almonds"],
             [
               "Lunch",
-              "One roti, chicken or daal salan with little oil, a big salad and a small bowl of raita",
+              "Chicken or lentils with a big salad and a small portion of wholegrain bread or rice",
             ],
-            ["Evening", "Chai with less sugar and a handful of roasted chana"],
+            ["Evening", "Plain yogurt, or a handful of roasted chickpeas"],
             [
               "Dinner",
-              "Chicken, fish or paneer tikka or karahi with sabzi; half a roti or none",
+              "Grilled chicken, fish or tofu with plenty of cooked vegetables",
             ],
           ],
         },
@@ -123,7 +196,7 @@ export const posts = [
       {
         heading: "PCOS diet myths",
         bullets: [
-          '"You must stop eating roti." Portion and atta type matter far more than cutting it out.',
+          '"You must stop eating bread and rice." The portion and the type of grain matter far more than cutting them out.',
           '"Dairy and gluten are banned." There\'s no need to cut them unless you have a diagnosed intolerance or your doctor advises it.',
           '"A PCOS tea or supplement will fix it." None replaces a balanced diet, movement and medical care.',
           '"Skipping breakfast helps." For many women it leads to bigger cravings later in the day.',
@@ -138,12 +211,16 @@ export const posts = [
     ],
     faqs: [
       {
-        q: "Can I eat rice with PCOS?",
-        a: "Yes, in a smaller portion. A small cup of rice with plenty of daal, sabzi and some protein is a better choice than a full plate of rice on its own.",
+        q: "Is PMOS the same as PCOS?",
+        a: "Yes. The NHS now uses the name PMOS, short for polyendocrine metabolic ovarian syndrome, for the condition that was called PCOS. The food advice in this guide applies to both names.",
       },
       {
-        q: "Is roti good or bad for PCOS?",
-        a: "Roti made from chakki (whole wheat) atta is a reasonable choice in a sensible portion — usually one or two a meal, depending on your needs. Maida naan and paratha are best kept occasional.",
+        q: "Can I eat rice with PCOS?",
+        a: "Yes, in a smaller portion. A small cup of rice with plenty of vegetables and some protein is a better choice than a full plate of rice on its own.",
+      },
+      {
+        q: "Is bread good or bad for PCOS?",
+        a: "Wholegrain bread is a reasonable choice in a sensible portion — usually one or two slices a meal, depending on your needs. White bread and pastries are best kept occasional.",
       },
       {
         q: "How much weight do I need to lose to help PCOS?",
@@ -151,7 +228,7 @@ export const posts = [
       },
       {
         q: "Which fruits are best with PCOS?",
-        a: "Whole fruits with skin and fibre — guava, apple, pear, orange and berries — eaten one portion at a time. Juice and very large portions of mango are better kept occasional.",
+        a: "Whole fruits with fibre — apples, pears, oranges and berries — eaten one portion at a time. Juice is better kept occasional.",
       },
       {
         q: "Should I avoid dairy with PCOS?",
@@ -163,17 +240,16 @@ export const posts = [
   {
     slug: "postpartum-weight-loss-breastfeeding",
     title:
-      "Postpartum Weight Loss While Breastfeeding: A Safe Guide for Desi Moms",
+      "Postpartum Weight Loss While Breastfeeding: A Safe Guide for New Moms",
     metaTitle: "Postpartum Weight Loss While Breastfeeding",
     description:
-      "When to start losing baby weight, how fast is safe while breastfeeding, what panjiri and ghee really do, and a sample day of desi meals for new moms.",
+      "When to start losing baby weight, how fast is safe while breastfeeding, which foods help most, and a sample day of simple meals for new moms.",
     category: "Postpartum",
     date: "2026-10-22",
-    updated: "2026-10-22",
+    updated: "2026-12-23",
     author: "Fitness Zone Team",
-    reviewedBy: "sobia-sadia",
-    reviewed: "2026-10-22",
     program: ["/postpartum-weight-loss", "Postpartum weight loss program"],
+    sources: ["eatrightBreastfeeding", "nichdBreastfeeding"],
     intro:
       "After having a baby, the pressure to 'get your body back' can start in the hospital. But losing weight while breastfeeding is something to do slowly and safely — for you and for your milk supply. Here's what's realistic, with food you already eat.",
     sections: [
@@ -193,20 +269,20 @@ export const posts = [
         ],
       },
       {
-        heading: "Panjiri, ghee and traditional foods",
+        heading: "Rich foods and milk-boosting treats",
         paragraphs: [
-          "Panjiri, gond ke laddoo, harira and extra desi ghee are a loving tradition in many families. There's little evidence they increase milk supply, and they're very high in calories — a single laddoo can carry as much energy as a full meal.",
-          "You don't have to refuse them. Enjoy a small portion as part of your day rather than on top of three full meals, and lean on regular food — roti, daal, sabzi, eggs, chicken and yogurt — for your actual nourishment.",
+          "Many families give new mothers rich, sweet foods, and shops sell lactation cookies and teas. There's little evidence they increase milk supply, and many are high in sugar, butter and calories.",
+          "You don't have to refuse them. Enjoy a small portion as part of your day rather than on top of three full meals, and lean on regular food — eggs, chicken, fish, beans, vegetables, whole grains and yogurt — for your actual nourishment. Check with your doctor or midwife before using herbal teas or supplements while breastfeeding.",
         ],
       },
       {
         heading: "What to eat: the breastfeeding plate",
         bullets: [
-          "Protein at each meal — eggs, daal, chana, chicken, fish, yogurt, milk or paneer.",
-          "Calcium every day — milk, yogurt, lassi without sugar, or paneer.",
-          "Iron-rich food — daal, chana, spinach, eggs and meat — especially if you lost a lot of blood at delivery.",
-          "Whole grains — chakki atta roti and daliya rather than maida.",
-          "Plenty of sabzi and fruit for fibre, which also helps with constipation after birth.",
+          "Protein at each meal — eggs, chicken, fish, beans, lentils, tofu, milk or yogurt.",
+          "Calcium every day — milk, yogurt, cheese or fortified plant milk.",
+          "Iron-rich food — meat, beans, lentils, spinach and eggs — especially if you lost a lot of blood at delivery.",
+          "Whole grains — wholegrain bread, oats and brown rice rather than white flour.",
+          "Plenty of vegetables and fruit for fibre, which also helps with constipation after birth.",
           "Water by your side whenever you feed, and drink to thirst.",
         ],
       },
@@ -220,20 +296,20 @@ export const posts = [
           rows: [
             [
               "Breakfast",
-              "Daliya cooked in milk with nuts, or two eggs with one chakki atta roti",
+              "Oats cooked in milk with nuts, or two eggs with wholegrain toast",
             ],
-            ["Mid-morning", "A fruit and a glass of milk or unsweetened lassi"],
+            ["Mid-morning", "A fruit and a glass of milk"],
             [
               "Lunch",
-              "One or two roti, daal or chicken salan with light oil, sabzi and raita",
+              "Chicken or lentils with vegetables, and rice or wholegrain bread",
             ],
             [
               "Evening",
-              "Chai with less sugar, roasted chana or a small piece of panjiri",
+              "Yogurt, nuts, or hummus with vegetable sticks",
             ],
             [
               "Dinner",
-              "Rice or roti with fish, chicken or chana, and a big serving of sabzi",
+              "Fish, chicken or beans with a big serving of vegetables and a portion of rice, pasta or potatoes",
             ],
             [
               "Night feed",
@@ -273,133 +349,12 @@ export const posts = [
         a: "Yes, once your doctor has cleared you to exercise. Feeding or pumping before a workout and wearing a supportive bra can make it more comfortable.",
       },
       {
-        q: "Is panjiri fattening?",
-        a: "It's very high in calories because of the ghee, sugar and nuts. A small portion can fit into your day — it just shouldn't come on top of three full meals.",
+        q: "Do lactation cookies and teas work?",
+        a: "There's little good evidence that they increase milk supply, and the cookies are often high in sugar and calories. If you're worried about your supply, speak to your doctor, midwife or a lactation consultant.",
       },
       {
         q: "When can I exercise after a C-section?",
         a: "Gentle walking is usually encouraged early, but wait for your doctor's go-ahead — often after your postpartum check-up — before anything more.",
-      },
-    ],
-  },
-
-  {
-    slug: "pakistani-diet-plan-for-weight-loss-women",
-    title:
-      "Pakistani Diet Plan for Weight Loss for Women: Simple Rules and a 3-Day Sample",
-    metaTitle: "Pakistani Diet Plan for Weight Loss for Women",
-    description:
-      "Lose weight on the food you already cook: the desi plate method, the hidden calories in oil and chai, a 3-day sample menu and dawat tips.",
-    category: "Weight loss",
-    date: "2026-10-22",
-    updated: "2026-10-22",
-    author: "Fitness Zone Team",
-    reviewedBy: "sobia-sadia",
-    reviewed: "2026-10-22",
-    program: ["/online-diet-plan", "Customized online diet plan"],
-    intro:
-      "Most weight loss plans fail in Pakistani homes for one reason: they ask you to eat food nobody else in the family is eating. You don't need a separate pot. These simple rules work with the same roti, daal and salan the whole family eats.",
-    sections: [
-      {
-        heading: "How weight loss actually works",
-        paragraphs: [
-          "You lose weight when you take in a little less energy than your body uses. A steady pace of about half a kilo a week is realistic and easier to keep off than fast loss from a crash diet.",
-          "That doesn't mean counting every calorie. For most women, the changes below create that gap on their own.",
-        ],
-      },
-      {
-        heading: "The desi plate method",
-        bullets: [
-          "Half the plate: sabzi or salad — cooked vegetables, kachumber, cucumber, raita.",
-          "A quarter: protein — chicken, fish, eggs, daal, chana or paneer.",
-          "A quarter: roti or rice — usually one chakki atta roti or a small cup of rice.",
-          "Use your own plate at family meals: the same food, different proportions.",
-        ],
-      },
-      {
-        heading: "The hidden calories: oil, chai and drinks",
-        paragraphs: [
-          "One tablespoon of cooking oil carries roughly 120 calories. Many salans are cooked with several tablespoons per person, which can quietly double the calories in an otherwise healthy meal. Measuring the oil — and taking curry from the bottom of the pot rather than the oily top — makes a big difference.",
-          "Drinks are the other hidden source. Two or three cups of chai a day with two spoons of sugar, a cold drink with lunch or a glass of sweet lassi can add several hundred calories without filling you up.",
-        ],
-      },
-      {
-        heading: "A 3-day sample menu",
-        paragraphs: [
-          "An example to show the idea — portions vary from person to person.",
-        ],
-        table: {
-          head: ["", "Day 1", "Day 2", "Day 3"],
-          rows: [
-            [
-              "Breakfast",
-              "Two-egg omelette with vegetables, one roti",
-              "Daliya cooked in milk with nuts",
-              "Yogurt with fruit and a few almonds",
-            ],
-            [
-              "Snack",
-              "One fruit",
-              "Roasted chana",
-              "Chai with less sugar and 5–6 almonds",
-            ],
-            [
-              "Lunch",
-              "One roti, daal, sabzi, salad",
-              "Small cup of rice, chana, raita, salad",
-              "One roti, chicken salan with light oil, salad",
-            ],
-            [
-              "Evening",
-              "Chai with less sugar",
-              "One fruit",
-              "Roasted makhana or chana",
-            ],
-            [
-              "Dinner",
-              "Grilled chicken or fish with sabzi",
-              "Chicken karahi with little oil, half a roti, salad",
-              "Daal with sabzi and one roti",
-            ],
-          ],
-        },
-      },
-      {
-        heading: "Dawats, weddings and eating out",
-        bullets: [
-          "Don't arrive starving — eat a small snack with protein before you go.",
-          "Fill half your plate with salad, tikka or grilled items first.",
-          "Pick one favourite — biryani or naan or dessert — instead of all three.",
-          "Skip the cold drink and have water or a lemon soda without sugar.",
-          "One heavy meal doesn't undo your progress. Go back to your usual plate the next day.",
-        ],
-      },
-      {
-        heading: "Common mistakes",
-        bullets: [
-          "Skipping breakfast, then overeating at night.",
-          "Cutting out roti completely for a week, then giving up.",
-          "Relying on green tea, detox drinks or pills instead of meals.",
-          "Weighing yourself every day — weight goes up and down with water; weekly is enough.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: "How many calories should a woman eat to lose weight?",
-        a: "It depends on your age, height, weight and activity. Many women lose weight at around 1,400–1,600 calories a day, but most guidance advises not going below about 1,200 without medical supervision.",
-      },
-      {
-        q: "Can I lose weight without exercise?",
-        a: "Yes — diet drives most weight loss. Exercise helps you keep muscle, lose more fat than muscle, and keep the weight off, so it's worth adding.",
-      },
-      {
-        q: "Do I need green tea or detox drinks?",
-        a: "No. They don't cause meaningful weight loss on their own. Regular meals, sensible portions and fewer sugary drinks matter far more.",
-      },
-      {
-        q: "Is skipping dinner a good way to lose weight?",
-        a: "It works for some people but often backfires with late-night snacking. A lighter dinner with protein and sabzi is easier to keep up.",
       },
     ],
   },
@@ -418,6 +373,7 @@ export const posts = [
     reviewedBy: "sobia-sadia",
     reviewed: "2026-10-22",
     program: ["/home-workout-for-women", "Live home workouts for women"],
+    sources: ["nhsActivity"],
     intro:
       "You don't need a gym or equipment to get fitter at home. A week that trains something different each day keeps your whole body working and stops it feeling repetitive. This is the same weekly structure our live classes follow, written out so you can start on your own.",
     sections: [
@@ -518,153 +474,274 @@ export const posts = [
   },
 
   {
-    slug: "7-day-pakistani-diet-plan-weight-loss",
-    title: "7-Day Pakistani Diet Plan for Weight Loss (Full Weekly Chart)",
-    metaTitle: "7-Day Pakistani Diet Plan for Weight Loss",
+    slug: "7-day-weight-loss-meal-plan-women",
+    title: "7-Day Weight Loss Meal Plan for Women (Simple Home Cooking)",
+    metaTitle: "7-Day Weight Loss Meal Plan for Women",
     description:
-      "A full 7-day Pakistani diet chart for women: breakfast, lunch and dinner every day with roti, daal, sabzi, chicken and rice, plus snacks and easy swaps.",
+      "A simple 7-day weight loss meal plan for women using home-cooked food you can find in any country, with a plate rule, snacks and easy swaps.",
     category: "Weight loss",
     date: "2026-12-23",
     updated: "2026-12-23",
     author: "Fitness Zone Team",
-    reviewedBy: "sobia-sadia",
-    reviewed: "2026-12-23",
     program: ["/online-diet-plan", "Customized online diet plan"],
+    sources: ["harvardPlate"],
     intro:
-      "This is a complete week of ordinary Pakistani food, arranged for weight loss: chakki atta roti, daal, sabzi, chicken, fish, eggs and a little rice. Nothing is imported, and nothing has to be cooked separately from the family's food. Use it as a starting point and adjust the portions to your own hunger and routine.",
+      "You don't need special products or a separate menu from your family to lose weight. This 7-day plan uses ordinary food you can buy almost anywhere, and every meal can be changed to suit your own cuisine. Use it as a starting point and adjust the portions to your hunger and routine.",
     sections: [
       {
-        heading: "The 7-day diet chart",
+        heading: "The plate rule behind every meal",
+        bullets: [
+          "Half the plate: vegetables or salad.",
+          "A quarter: protein, such as chicken, fish, eggs, beans, lentils, tofu or yogurt.",
+          "A quarter: rice, bread, pasta, potatoes or another grain, wholegrain when you can.",
+          "A small amount of healthy fat, such as olive oil, nuts or avocado.",
+        ],
+      },
+      {
+        heading: "The 7-day meal plan",
         paragraphs: [
-          "Every day has protein at each meal, plenty of vegetables, and a measured portion of roti or rice. This is a general example, not a prescription.",
+          "This is a general example, not a prescription.",
         ],
         table: {
           head: ["Day", "Breakfast", "Lunch", "Dinner"],
           rows: [
             [
               "Monday",
-              "Two-egg omelette with vegetables, one small roti",
-              "One roti, daal, mixed sabzi, salad",
-              "Grilled chicken with sautéed vegetables",
+              "Two eggs with vegetables, one slice of wholegrain toast",
+              "Lentil soup with a large salad",
+              "Grilled chicken, roasted vegetables, a small potato",
             ],
             [
               "Tuesday",
-              "Daliya cooked in milk with a few nuts",
-              "Small cup of rice, chana, raita, salad",
-              "Chicken salan with little oil, half a roti, salad",
+              "Oats cooked in milk with fruit and a few nuts",
+              "Chicken and salad wrap",
+              "Baked fish, vegetables, a small portion of rice",
             ],
             [
               "Wednesday",
-              "Plain yogurt with fruit and almonds",
-              "One roti, palak with chicken, salad",
-              "Daal with a large bowl of sabzi",
+              "Plain yogurt with berries or chopped fruit and oats",
+              "Chickpea salad with olive oil and lemon",
+              "Stir-fried chicken or tofu with vegetables and rice",
             ],
             [
               "Thursday",
-              "Two boiled eggs, one slice of brown bread, one fruit",
-              "One roti, lobia or chana salan, kachumber",
-              "Baked or grilled fish with vegetables",
+              "Omelette with spinach and tomato",
+              "Tuna or bean salad with one slice of bread",
+              "Lean mince with tomato sauce, vegetables and a little pasta",
             ],
             [
               "Friday",
-              "Besan chilla with vegetables and yogurt",
-              "Small plate of chicken pulao with raita and a big salad",
-              "Chicken and vegetable soup, one boiled egg",
+              "Oats with banana and cinnamon",
+              "Leftover mince with a large salad",
+              "Fish or prawns with vegetables and rice",
             ],
             [
               "Saturday",
-              "Omelette with spinach, one small roti",
-              "One roti, bhindi or lauki, a bowl of daal",
-              "Chicken tikka with salad and mint raita",
+              "Boiled eggs, one slice of toast, one fruit",
+              "Vegetable and bean soup, plain yogurt",
+              "Homemade chicken curry with vegetables and a small portion of rice",
             ],
             [
               "Sunday",
-              "One egg and one roti, cooked with very little oil",
-              "One roti, lean qeema with peas, salad",
-              "Moong daal with sabzi, half a roti",
+              "Vegetable omelette with one slice of toast",
+              "Grilled chicken or bean bowl with rice and salad",
+              "Lentil stew with vegetables",
             ],
           ],
         },
-        note: "Pregnant, breastfeeding, diabetic, or on regular medication? Ask your doctor or dietitian before following any diet chart.",
+        note: "Pregnant, breastfeeding, diabetic, or on regular medication? Ask your doctor or dietitian before following any meal plan.",
       },
       {
-        heading: "Snacks and drinks for the week",
+        heading: "Snacks and drinks",
         bullets: [
-          "Mid-morning: one whole fruit, such as guava, apple, orange or pear.",
-          "Evening: a handful of roasted chana, or 5–6 almonds.",
-          "Chai: one or two cups a day, cutting the sugar down half a spoon at a time.",
-          "Water through the day, or lemon water without sugar if you like some flavour.",
+          "One whole fruit, or vegetable sticks with hummus.",
+          "A small handful of unsalted nuts.",
+          "Plain yogurt.",
+          "Water, or tea and coffee with little or no sugar.",
         ],
       },
       {
-        heading: "How much roti and rice?",
+        heading: "Swap meals for your own cuisine",
         paragraphs: [
-          "For many women, one medium chakki atta roti or a small cup of cooked rice at a main meal is a workable place to start. If you're tall, very active, or still hungry after plenty of sabzi and protein, you may need more. Feeling weak or dizzy is a sign to eat more, not to push through.",
+          "Keep the plate rule and change the food. That way the plan works wherever you live and whatever you like to cook.",
         ],
-      },
-      {
-        heading: "Easy swaps when you don't have something",
         table: {
-          head: ["If you don't have", "Use"],
+          head: ["In the plan", "Swap with"],
           rows: [
-            ["Chicken", "Eggs, fish, daal, chana or paneer"],
-            ["Fish", "Grilled chicken or a bowl of lobia"],
-            ["Palak", "Methi, bhindi, lauki, tori or cabbage"],
-            ["Daliya", "Oats, or an egg with a small roti"],
-            ["Almonds", "Roasted chana or unsalted peanuts"],
+            ["Rice or bread", "Pasta, potatoes, couscous, tortillas or flatbread"],
+            ["Chicken", "Fish, eggs, lean beef, beans, lentils or tofu"],
+            ["Oats", "Wholegrain cereal without added sugar, or eggs and toast"],
+            ["Salad", "Any cooked vegetables, soup or slaw"],
+            ["Milk or yogurt", "Unsweetened fortified soya milk or yogurt"],
           ],
         },
       },
       {
         heading: "How much weight can you lose in 7 days?",
         paragraphs: [
-          "A realistic pace is about half a kilo a week, sometimes up to one kilo. The scale can drop faster in the first week, but part of that is water, not fat. Charts that promise 5 or 10 kilos in a week rely on eating far too little, and the weight usually comes back.",
-          "What matters is the second, third and tenth week. If you can picture yourself eating this way next month, you're on the right plan.",
+          "About half a kilo a week is a realistic pace, sometimes up to one kilo. The first week can show a bigger drop, but part of that is water. Plans that promise much more rely on eating far too little, and the weight usually comes back.",
         ],
       },
       {
-        heading: "After the first week",
+        heading: "How to keep going after week one",
         bullets: [
-          "Repeat the days you enjoyed and replace the ones you didn't.",
+          "Repeat the meals you enjoyed and replace the rest.",
           "Weigh yourself once a week, at the same time of day.",
-          "Add movement: a brisk 30-minute walk or a home workout most days.",
-          "If nothing changes after 3–4 weeks, look at cooking oil, sugar and portions first.",
+          "Add a brisk walk or a home workout on most days.",
+          "If nothing changes after 3–4 weeks, check cooking oil, sugary drinks and portions first.",
         ],
       },
     ],
     faqs: [
       {
-        q: "Can I follow this Pakistani diet chart for a month?",
-        a: "Yes, you can repeat the week and swap meals for variety. As your weight and routine change, your portions should change too, which is where a personal plan helps.",
+        q: "Can I follow this meal plan for a month?",
+        a: "Yes. Repeat the week and swap meals for variety. Your portions should change as your weight and routine change, which is where a personal plan helps.",
       },
       {
-        q: "Can I eat rice on a weight loss diet?",
-        a: "Yes. A small cup of cooked rice with daal or chicken and plenty of salad fits a weight loss diet. The portion matters more than avoiding rice completely.",
+        q: "Do I have to give up bread, rice or pasta?",
+        a: "No. Keep them to about a quarter of your plate and fill the rest with vegetables and protein.",
       },
       {
-        q: "Can I have paratha for breakfast?",
-        a: "Occasionally. A paratha carries far more oil than a plain roti, so keep it for once in a while and have it with an egg or yogurt.",
+        q: "Is this plan suitable for vegetarians?",
+        a: "Yes. Replace the meat and fish with eggs, beans, lentils, chickpeas, tofu or yogurt.",
       },
       {
-        q: "Is this diet plan suitable for PCOS or thyroid problems?",
-        a: "It's a general chart. If you have PCOS, a thyroid condition or diabetes, a plan built around your diagnosis and medication is a better choice.",
+        q: "What if I'm still hungry?",
+        a: "Add more vegetables and protein first. If you feel weak or dizzy, you're probably eating too little, so eat more and speak to your doctor if it continues.",
       },
     ],
   },
 
   {
-    slug: "thyroid-diet-plan-weight-loss-desi-food",
-    title: "Thyroid Diet Plan for Weight Loss with Desi Food (Hypothyroidism)",
-    metaTitle: "Thyroid Diet Plan for Weight Loss: Desi Food",
+    slug: "food-calorie-chart",
+    title: "Food Calorie Chart: Everyday Foods and Portions from Around the World",
+    metaTitle: "Food Calorie Chart for Everyday Foods",
     description:
-      "What to eat with an underactive thyroid using everyday Pakistani and Indian food, a sample day chart, and how chai and supplements affect your tablet.",
+      "A simple calorie chart for everyday foods: bread, rice, pasta, chicken, eggs, fruit, snacks and drinks, with easy ways to cut calories without dieting.",
+    category: "Weight loss",
+    date: "2026-12-23",
+    updated: "2026-12-23",
+    author: "Fitness Zone Team",
+    program: ["/online-diet-plan", "Customized online diet plan"],
+    sources: ["usda"],
+    intro:
+      "Home-cooked food doesn't come with a label, so it's hard to know what you're really eating. This chart gives approximate calories for common foods from different cuisines. Brands, recipes and portions vary, so use it to compare foods rather than to count every bite.",
+    sections: [
+      {
+        heading: "Bread, rice, pasta and grains",
+        table: {
+          head: ["Food", "Portion", "Calories (approx.)"],
+          rows: [
+            ["Wholegrain bread", "1 medium slice", "80"],
+            ["Roti or chapati", "1 medium, plain", "120"],
+            ["Naan", "1 small (90 g)", "260"],
+            ["White rice", "1 cup, cooked", "205"],
+            ["Pasta", "1 cup, cooked", "200–220"],
+            ["Oats", "1 cup, cooked in water", "155"],
+            ["Baked potato", "1 medium", "160"],
+          ],
+        },
+      },
+      {
+        heading: "Protein and dairy",
+        table: {
+          head: ["Food", "Portion", "Calories (approx.)"],
+          rows: [
+            ["Chicken breast", "100 g, cooked, no skin", "165"],
+            ["Salmon", "100 g, cooked", "205"],
+            ["Egg", "1 large, boiled", "75–80"],
+            ["Lentils", "1 cup, cooked", "230"],
+            ["Chickpeas", "1 cup, cooked", "270"],
+            ["Whole milk", "1 cup", "150"],
+            ["Cheddar cheese", "30 g", "120"],
+          ],
+        },
+      },
+      {
+        heading: "Fruit, nuts and fats",
+        table: {
+          head: ["Food", "Portion", "Calories (approx.)"],
+          rows: [
+            ["Apple", "1 medium", "95"],
+            ["Banana", "1 medium", "105"],
+            ["Avocado", "Half", "160"],
+            ["Almonds", "10", "70"],
+            ["Olive or cooking oil", "1 tablespoon", "120"],
+            ["Butter", "1 tablespoon", "100"],
+          ],
+        },
+      },
+      {
+        heading: "Takeaway food, snacks and drinks",
+        table: {
+          head: ["Food", "Portion", "Calories (approx.)"],
+          rows: [
+            ["Cheese pizza", "1 slice", "285"],
+            ["Chicken biryani", "1 cup", "290 or more"],
+            ["Samosa", "1, depending on size", "80–310"],
+            ["Cola", "1 can (330 ml)", "140"],
+            ["Sugar", "1 teaspoon", "16"],
+          ],
+        },
+        note: "Restaurant portions are usually larger and cooked with more oil than home food, so the real number is often higher.",
+      },
+      {
+        heading: "Where the hidden calories are",
+        bullets: [
+          "Cooking oil and butter: four extra tablespoons of oil in a family dish add nearly 500 calories to the pot.",
+          "Drinks: juice, soft drinks and sweet coffee add calories without filling you up.",
+          "Second helpings: one more cup of rice adds about 200 calories.",
+          "Dressings, sauces and tasting while you cook.",
+        ],
+      },
+      {
+        heading: "Simple ways to cut calories without a new menu",
+        bullets: [
+          "Measure oil with a spoon instead of pouring from the bottle.",
+          "Fill half your plate with vegetables before adding anything else.",
+          "Grill, bake or air-fry food you'd normally deep-fry.",
+          "Cut the sugar in your tea or coffee by half a spoon each week.",
+        ],
+      },
+      {
+        heading: "How many calories do you need?",
+        paragraphs: [
+          "That depends on your age, height, weight and how active you are. Use our free calorie and BMI calculator for women to get your own number, then use this chart to see how your usual day compares.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is bread or rice better for weight loss?",
+        a: "Neither is better on its own. The portion decides it: a slice of wholegrain bread has about 80 calories and a cup of cooked rice about 205. Wholegrain versions have more fibre, which helps you stay full.",
+      },
+      {
+        q: "Which foods are low in calories but filling?",
+        a: "Vegetables, broth-based soups, boiled potatoes, eggs, beans, lentils, plain yogurt and whole fruit are filling for the calories they contain.",
+      },
+      {
+        q: "Do I need to count calories to lose weight?",
+        a: "No. Many women do well with smaller portions, less oil and more vegetables and protein. Counting for a few days can help you spot where the extra calories come from.",
+      },
+      {
+        q: "Why do calorie charts show different numbers?",
+        a: "Portion sizes, brands and recipes differ, and so does the amount of oil used. Treat every chart as an estimate.",
+      },
+    ],
+  },
+
+  {
+    slug: "thyroid-diet-plan-weight-loss",
+    title: "Thyroid Diet Plan for Weight Loss (Hypothyroidism)",
+    metaTitle: "Thyroid Diet Plan for Weight Loss",
+    description:
+      "What to eat with an underactive thyroid using everyday home-cooked food, a sample day, and how coffee, tea and supplements affect your tablet.",
     category: "Thyroid",
     date: "2026-12-23",
     updated: "2026-12-23",
     author: "Fitness Zone Team",
-    reviewedBy: "sobia-sadia",
-    reviewed: "2026-12-23",
     program: ["/pcos-diet-plan", "PCOS, PCOD & thyroid diet plan"],
+    sources: ["nhsLevothyroxine", "uclaThyroid"],
     intro:
       "An underactive thyroid (hypothyroidism) can make weight harder to lose, but it doesn't make it impossible. No food cures a thyroid condition. What works is the right treatment from your doctor, plus steady, filling meals from the food you already cook.",
     sections: [
@@ -676,12 +753,12 @@ export const posts = [
         ],
       },
       {
-        heading: "Your thyroid tablet, chai and breakfast",
+        heading: "Your thyroid tablet, coffee and breakfast",
         paragraphs: [
           "Food and drinks can stop levothyroxine from being absorbed properly, so when you take it matters.",
         ],
         bullets: [
-          "It's usually taken on an empty stomach with water, 30–60 minutes before breakfast, chai or coffee.",
+          "It's usually taken on an empty stomach with water, 30–60 minutes before breakfast, tea or coffee.",
           "Keep calcium and iron supplements at least 4 hours apart from it.",
           "If you eat soya often, tell your doctor, as your levels may need closer checks.",
           "Never change or stop your dose because you're dieting. Ask your doctor to review it if your weight changes a lot.",
@@ -690,39 +767,39 @@ export const posts = [
       {
         heading: "What to put on your plate",
         bullets: [
-          "Protein at every meal: eggs, daal, chana, chicken, fish or yogurt.",
-          "Fibre from sabzi, salad, whole fruit and chakki atta, which also helps with constipation, a common thyroid symptom.",
-          "One roti or a small cup of rice per main meal, rather than none.",
+          "Protein at every meal: eggs, chicken, fish, beans, lentils or yogurt.",
+          "Fibre from vegetables, salad, whole fruit and whole grains, which also helps with constipation, a common thyroid symptom.",
+          "A small portion of bread, rice, pasta or potatoes at main meals, rather than none.",
           "Iodised salt in normal cooking amounts. Avoid kelp or high-dose iodine supplements unless your doctor prescribes them.",
-          "Less sugar, bakery food and deep-fried snacks, which add calories without filling you up.",
+          "Less sugar, pastries and deep-fried snacks, which add calories without filling you up.",
         ],
       },
       {
-        heading: "A sample day chart for hypothyroidism",
+        heading: "A sample day for hypothyroidism",
         table: {
           head: ["Time", "Example"],
           rows: [
             ["On waking", "Thyroid tablet with plain water, as prescribed"],
             [
               "Breakfast",
-              "30–60 minutes later: two eggs with vegetables and one small roti, then chai with little sugar",
+              "30–60 minutes later: two eggs with vegetables and one slice of wholegrain toast, then tea or coffee with little sugar",
             ],
-            ["Mid-morning", "One fruit, such as guava, apple or orange"],
+            ["Mid-morning", "One fruit, such as an apple, orange or pear"],
             [
               "Lunch",
-              "One roti, daal or chicken salan with little oil, cooked sabzi and salad",
+              "Chicken or lentils with cooked vegetables, salad and a small portion of rice or bread",
             ],
-            ["Evening", "Roasted chana or a few nuts"],
+            ["Evening", "Plain yogurt or a few nuts"],
             [
               "Dinner",
-              "Grilled fish or chicken with vegetables, and half a roti if you're hungry",
+              "Grilled fish or chicken with vegetables, and a small potato if you're hungry",
             ],
           ],
         },
         note: "This is a general example. Your tablet timing and portions should follow your own doctor's and dietitian's advice.",
       },
       {
-        heading: "Do you need to avoid gobi and cabbage?",
+        heading: "Do you need to avoid cabbage and broccoli?",
         paragraphs: [
           "Usually not. Cauliflower, cabbage, broccoli and similar vegetables are only a concern in very large, mostly raw amounts, particularly if you're short of iodine. Cooked in normal portions, they're filling and low in calories.",
         ],
@@ -746,158 +823,16 @@ export const posts = [
         a: "Yes. Once your thyroid levels are well controlled with treatment, eating a little less energy than you use, getting enough protein and moving regularly work as they do for other women.",
       },
       {
-        q: "Can I drink chai after my thyroid tablet?",
+        q: "Can I drink coffee or tea after my thyroid tablet?",
         a: "Wait 30–60 minutes. Tea and coffee taken with the tablet can reduce how much of it your body absorbs.",
       },
       {
         q: "Is rice bad for thyroid patients?",
-        a: "No. For weight loss, keep to a small cup with daal or chicken and plenty of vegetables.",
+        a: "No. For weight loss, keep to a small cup with some protein and plenty of vegetables.",
       },
       {
         q: "Should I go gluten-free for my thyroid?",
-        a: "Not unless you've been diagnosed with coeliac disease or your doctor advises it. Chakki atta roti is fine for most women with hypothyroidism.",
-      },
-    ],
-  },
-
-  {
-    slug: "ramadan-diet-plan-weight-loss-women",
-    title: "Ramadan Diet Plan for Weight Loss for Women (Sehri to Iftar)",
-    metaTitle: "Ramadan Diet Plan for Weight Loss for Women",
-    description:
-      "Lose weight in Ramadan without feeling weak: what to eat at sehri and iftar, a 7-day desi menu, pakora and sharbat swaps, and when to exercise.",
-    category: "Ramadan",
-    date: "2026-12-23",
-    updated: "2026-12-23",
-    author: "Fitness Zone Team",
-    reviewedBy: "sobia-sadia",
-    reviewed: "2026-12-23",
-    program: ["/online-diet-plan", "Customized online diet plan"],
-    intro:
-      "Many women fast for a month and still finish Ramadan heavier than they started. Fasting isn't the problem; fried iftars, sweet drinks and missed sehri are. Here is a simple way to eat from iftar to sehri so you keep your energy for fasting and ibadah, and lose weight steadily.",
-    sections: [
-      {
-        heading: "Why people gain weight in Ramadan",
-        bullets: [
-          "Pakoras, samosas and rolls every day, often before the actual meal.",
-          "Sharbat, soft drinks and packaged juice at iftar.",
-          "Skipping sehri, then overeating at sunset.",
-          "Moving much less than usual for a whole month.",
-        ],
-      },
-      {
-        heading: "What to eat at sehri",
-        paragraphs: [
-          "Choose food that digests slowly: protein, whole grains and some healthy fat. Very salty food makes you thirstier, so go easy on achar, chips and processed meat.",
-        ],
-        bullets: [
-          "Two eggs with one chakki atta roti and a bowl of yogurt.",
-          "Daliya or oats cooked in milk with nuts and a chopped apple.",
-          "Leftover chicken or daal with one roti.",
-          "Two glasses of water, sipped rather than rushed.",
-        ],
-      },
-      {
-        heading: "How to break your fast at iftar",
-        bullets: [
-          "Start with one to three dates and water.",
-          "Have a bowl of fruit without sugar or cream, chana chaat or a light soup.",
-          "Pause for Maghrib. The break gives your body time to notice it's been fed.",
-          "Then eat your main meal: protein, plenty of sabzi or salad, and one roti or a small cup of rice.",
-        ],
-      },
-      {
-        heading: "A 7-day Ramadan menu",
-        table: {
-          head: ["Day", "Sehri", "Iftar", "Dinner"],
-          rows: [
-            [
-              "Day 1",
-              "Two eggs, one roti, yogurt",
-              "Dates, fruit bowl",
-              "Chicken salan, one roti, salad",
-            ],
-            [
-              "Day 2",
-              "Daliya in milk with nuts",
-              "Dates, chana chaat",
-              "Grilled fish, sabzi, half a roti",
-            ],
-            [
-              "Day 3",
-              "Omelette with vegetables, one roti",
-              "Dates, chicken soup",
-              "Daal, small cup of rice, salad",
-            ],
-            [
-              "Day 4",
-              "Oats with banana and almonds",
-              "Dates, a small bowl of dahi baray",
-              "Chicken tikka, raita, salad",
-            ],
-            [
-              "Day 5",
-              "Lean qeema with one roti, yogurt",
-              "Dates, fruit bowl",
-              "Mixed sabzi, daal, one roti",
-            ],
-            [
-              "Day 6",
-              "Two boiled eggs, one roti, one fruit",
-              "Dates, chana chaat",
-              "Small plate of chicken pulao, raita",
-            ],
-            [
-              "Day 7",
-              "Yogurt with oats, nuts and fruit",
-              "Dates, vegetable soup",
-              "Chicken karahi with little oil, one roti",
-            ],
-          ],
-        },
-      },
-      {
-        heading: "Pakora and sharbat swaps",
-        table: {
-          head: ["Instead of", "Try"],
-          rows: [
-            ["Fried pakoras daily", "Air-fried or baked, twice a week"],
-            ["Samosas", "Chana chaat"],
-            ["Sweet red sharbat", "Water with lemon and mint"],
-            ["Cream fruit chaat", "Plain fruit with a pinch of chaat masala"],
-            ["Mithai every night", "One small piece at the weekend"],
-          ],
-        },
-      },
-      {
-        heading: "When to exercise while fasting",
-        paragraphs: [
-          "One to two hours after iftar suits most women, because you can drink and eat around it. Gentle stretching or a slow walk shortly before iftar is another option. Keep harder workouts for after you've eaten, and stop if you feel dizzy.",
-        ],
-      },
-      {
-        heading: "Who should take advice before fasting",
-        paragraphs: [
-          "Speak to your doctor before Ramadan if you have diabetes, kidney or heart disease or a history of an eating disorder, or if you take daily medication, including thyroid tablets, whose timing will need planning. The same goes if you're pregnant or breastfeeding. If you become faint, confused or seriously unwell while fasting, get medical help.",
-        ],
-      },
-    ],
-    faqs: [
-      {
-        q: "How much weight can I lose in Ramadan?",
-        a: "Around 2 kg over the month is a realistic, steady result for many women. Some early loss is water and returns after Eid.",
-      },
-      {
-        q: "When does Ramadan 2027 start?",
-        a: "It's expected to begin around 8 or 9 February 2027, depending on the moon sighting in your country.",
-      },
-      {
-        q: "Can I skip sehri to lose weight faster?",
-        a: "It's not a good idea. Missing sehri usually means less energy, stronger cravings and a much bigger iftar.",
-      },
-      {
-        q: "How much water should I drink between iftar and sehri?",
-        a: "Around 8 glasses suits many women, spread through the evening rather than all at once. You may need more in hot weather.",
+        a: "Not unless you've been diagnosed with coeliac disease or your doctor advises it. Wholegrain bread is fine for most women with hypothyroidism.",
       },
     ],
   },
@@ -907,14 +842,13 @@ export const posts = [
     title: "How to Lose Belly Fat at Home for Women: Food, Exercise and Habits",
     metaTitle: "How to Lose Belly Fat at Home for Women",
     description:
-      "What reduces belly fat at home: simple desi food changes, a weekly workout with no equipment, and why crunches and detox drinks don't work on their own.",
+      "What reduces belly fat at home: simple food changes, a weekly workout with no equipment, and why crunches and detox drinks don't work on their own.",
     category: "Weight loss",
     date: "2026-12-23",
     updated: "2026-12-23",
     author: "Fitness Zone Team",
-    reviewedBy: "sobia-sadia",
-    reviewed: "2026-12-23",
     program: ["/home-workout-for-women", "Live home workouts for women"],
+    sources: ["bhfBelly", "sydneySpot", "nhsActivity"],
     intro:
       "You can't choose to lose fat from your belly alone, but you can reduce it at home by losing fat overall. That takes three things working together: eating a little less than your body uses, exercise that works your whole body, and enough sleep to keep both going.",
     sections: [
@@ -929,10 +863,10 @@ export const posts = [
         heading: "Food changes that make the most difference",
         bullets: [
           "Measure cooking oil. One tablespoon is roughly 120 calories.",
-          "Cut sugar in chai, cold drinks and packaged juice first.",
-          "Have protein at every meal: eggs, daal, chicken, fish, chana or yogurt.",
-          "Fill half your plate with sabzi or salad.",
-          "Keep one roti or a small cup of rice per meal instead of cutting them out.",
+          "Cut sugar in tea and coffee, soft drinks and packaged juice first.",
+          "Have protein at every meal: eggs, chicken, fish, beans, lentils or yogurt.",
+          "Fill half your plate with vegetables or salad.",
+          "Keep a small portion of bread, rice or pasta at meals instead of cutting them out.",
         ],
       },
       {
@@ -970,7 +904,7 @@ export const posts = [
         heading: "What doesn't work on its own",
         bullets: [
           "Hundreds of crunches: they strengthen muscle but don't burn the fat above it.",
-          "Green tea, zeera water and detox drinks: fine as a drink, not a treatment.",
+          "Green tea, lemon water and detox drinks: fine as a drink, not a treatment.",
           "Waist trainers and sweat belts: they squeeze and make you sweat, and the change is temporary.",
           "Skipping meals: it often ends in overeating at night.",
         ],
@@ -998,7 +932,7 @@ export const posts = [
         a: "No single exercise targets the belly. Full-body strength moves such as squats and lunges, combined with brisk walking or cardio, help you lose fat overall.",
       },
       {
-        q: "Does lemon or zeera water reduce belly fat?",
+        q: "Does lemon water or green tea reduce belly fat?",
         a: "Not by itself. It helps only when it replaces a sugary drink.",
       },
       {
@@ -1008,6 +942,16 @@ export const posts = [
     ],
   },
 ];
+
+// Guides that were renamed or replaced: old slug -> new slug. vercel.json
+// redirects these for search engines; BlogPost covers links opened in the app.
+export const movedPosts = {
+  "pcos-diet-plan-desi-food": "pcos-diet-plan-weight-loss",
+  "thyroid-diet-plan-weight-loss-desi-food": "thyroid-diet-plan-weight-loss",
+  "pakistani-diet-plan-for-weight-loss-women": "7-day-weight-loss-meal-plan-women",
+  "7-day-pakistani-diet-plan-weight-loss": "7-day-weight-loss-meal-plan-women",
+  "ramadan-diet-plan-weight-loss-women": "7-day-weight-loss-meal-plan-women",
+};
 
 export const postBySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
 

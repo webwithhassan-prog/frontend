@@ -1,8 +1,10 @@
-import { Link, useParams } from "react-router-dom";
-import { ArrowRight, Check, Info } from "lucide-react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { ArrowRight, Check, Info, X } from "lucide-react";
 import Button from "../../components/common/Button";
 import FaqSection from "../../components/common/FaqSection";
+import SourceList from "../../components/common/SourceList";
 import {
+  movedPosts,
   postBySlug,
   postPath,
   readingMinutes,
@@ -24,6 +26,8 @@ const formatDate = (iso) =>
 const BlogPost = () => {
   const { slug } = useParams();
   const post = postBySlug[slug];
+  if (!post && movedPosts[slug])
+    return <Navigate to={`/blog/${movedPosts[slug]}`} replace />;
   if (!post) return <NotFound />;
 
   const [programPath, programLabel] = post.program;
@@ -126,11 +130,19 @@ const BlogPost = () => {
                       key={b}
                       className="flex items-start gap-2.5 text-brand-blue/85 leading-relaxed"
                     >
-                      <Check
-                        size={18}
-                        className="text-brand-orange mt-1 shrink-0"
-                        aria-hidden="true"
-                      />
+                      {section.avoid ? (
+                        <X
+                          size={18}
+                          className="text-red-600 mt-1 shrink-0"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <Check
+                          size={18}
+                          className="text-brand-orange mt-1 shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
                       <span>{b}</span>
                     </li>
                   ))}
@@ -208,6 +220,9 @@ const BlogPost = () => {
             <Button to={programPath}>
               See the {programLabel.toLowerCase()}
             </Button>
+            <Button to="/calorie-calculator" variant="secondary">
+              Free calorie calculator
+            </Button>
           </div>
         </aside>
 
@@ -246,6 +261,8 @@ const BlogPost = () => {
             </div>
           </section>
         )}
+
+        <SourceList ids={post.sources} className="mt-8" />
 
         <p className="mt-8 text-xs text-brand-blue/60 leading-relaxed">
           This guide is general information, not medical advice. Talk to your

@@ -38,6 +38,7 @@ const PrivacyPolicy = lazy(() => import("./pages/public/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/public/TermsOfService"));
 const RefundPolicy = lazy(() => import("./pages/public/RefundPolicy"));
 const ProgramPage = lazy(() => import("./pages/public/ProgramPage"));
+const CalorieCalculator = lazy(() => import("./pages/public/CalorieCalculator"));
 const BlogIndex = lazy(() => import("./pages/public/BlogIndex"));
 const BlogPost = lazy(() => import("./pages/public/BlogPost"));
 import { programPaths } from "./content/programs";
@@ -160,6 +161,14 @@ function AppRoutes() {
           element={
             <PublicLayout>
               <RefundPolicy />
+            </PublicLayout>
+          }
+        />
+        <Route
+          path="/calorie-calculator"
+          element={
+            <PublicLayout>
+              <CalorieCalculator />
             </PublicLayout>
           }
         />

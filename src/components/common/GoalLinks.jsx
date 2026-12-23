@@ -36,7 +36,13 @@ const GoalLinks = () => (
           </li>
         ))}
       </ul>
-      <p className="text-center mt-6">
+      <p className="flex flex-wrap justify-center gap-x-8 gap-y-2 mt-6">
+        <Link
+          to="/calorie-calculator"
+          className="inline-flex items-center gap-1.5 py-1 font-semibold text-brand-blue-light hover:text-brand-orange rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+        >
+          Free calorie calculator <ArrowRight size={16} />
+        </Link>
         <Link
           to="/blog"
           className="inline-flex items-center gap-1.5 py-1 font-semibold text-brand-blue-light hover:text-brand-orange rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"

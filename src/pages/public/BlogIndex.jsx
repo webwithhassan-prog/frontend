@@ -23,8 +23,8 @@ const BlogIndex = () => {
           Diet and Home Workout Guides for Women
         </h1>
         <p className="text-brand-blue/75 leading-relaxed">
-          Practical guides on PCOS, postpartum weight loss, desi diet plans and
-          home workouts — built around the food you already cook and the time
+          Practical guides on weight loss, PCOS, postpartum health and home
+          workouts — built around the food you already cook and the time
           you actually have.
         </p>
       </div>

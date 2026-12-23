@@ -22,7 +22,7 @@ export const trainersSections = [
   {
     heading: "Fitness classes built for women",
     paragraphs: [
-      "Many women — including many Muslim women — would rather exercise with a female trainer than in a mixed gym. Fitness Zone is built for women, so you get live, trainer-led classes at home, wherever you are in the world.",
+      "Many women would rather exercise with a female trainer than in a mixed gym. Fitness Zone is built for women, so you get live, trainer-led classes at home, wherever you are in the world.",
     ],
   },
   {

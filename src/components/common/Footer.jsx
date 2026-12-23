@@ -14,6 +14,7 @@ const quickLinks = [
   { label: "Trainers", href: "/trainers" },
   { label: "Success Stories", href: "/success-stories" },
   { label: "Guides & Blog", href: "/blog" },
+  { label: "Calorie Calculator", href: "/calorie-calculator" },
   { label: "E-Books & Courses", href: "/ebooks" },
   { label: "About Us", href: "/about" },
   { label: "Careers", href: "/careers" },

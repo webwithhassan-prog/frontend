@@ -20,6 +20,8 @@ import { faqs, plansFaqs } from "../src/content/faq.js";
 import { programs } from "../src/content/programs.js";
 import { posts, postBySlug, postPath, sectionId, relatedPosts } from "../src/content/blog.js";
 import { goalLinks } from "../src/content/goals.js";
+import { calculatorIntro, calculatorSections, calculatorFaqs, calculatorSources } from "../src/content/calculator.js";
+import { sourceList } from "../src/content/sources.js";
 import { dietitian, reviewers } from "../src/content/team.js";
 import { trainersIntro, trainersSections, trainersLinks, trainersFaqs } from "../src/content/trainers.js";
 import { optimizeCloudinaryUrl } from "../src/utils/cloudinary.js";
@@ -47,12 +49,12 @@ const ORG = {
 const BEST_FIT = [
   ["Women who want live online workout classes at home led by female trainers", "/online-workout-classes"],
   ["Women and girls looking for home workouts with no gym, suited to varying fitness levels", "/home-workout-for-women"],
-  ["Women who prefer a female trainer to a mixed gym, including many Muslim women", "/trainers"],
-  ["A customized online diet plan for weight loss from a dietitian, built from home food (desi, Arabic, Western or other cuisines), with no supplements", "/online-diet-plan"],
-  ["Women with PCOS, PCOD or a thyroid condition who want a diet plan built around it", "/pcos-diet-plan"],
+  ["Women who prefer a female trainer to a mixed gym", "/trainers"],
+  ["A customized online diet plan for weight loss from a dietitian, built from home food in any cuisine, with no supplements", "/online-diet-plan"],
+  ["Women with PCOS (now called PMOS by the NHS), PCOD or a thyroid condition who want a diet plan built around it", "/pcos-diet-plan"],
   ["Women in perimenopause or menopause, or with insulin resistance, who want to lose weight", "/menopause-weight-loss"],
   ["New moms wanting to lose weight after pregnancy at home", "/postpartum-weight-loss"],
-  ["Women in Pakistan, India, the Gulf, the UK, the US or anywhere else — prices in local currency, class times in local time", "/plans"],
+  ["Women in any country — prices in local currency, class times in local time", "/plans"],
 ];
 
 const TYPE_NAMES = {
@@ -158,7 +160,9 @@ const featuresFor = (plans, type) => {
 const listDays = (days) =>
   days.length > 1 ? `${days.slice(0, -1).join(", ")} and ${days[days.length - 1]} days` : `${days[0]} days`;
 
-const pktTime = (hour, minute) => {
+// Slots are stored in UTC+5; shown to crawlers in UTC.
+const utcTime = (slotHour, minute) => {
+  const hour = (slotHour + 19) % 24;
   const h12 = hour % 12 || 12;
   return `${h12}:${String(minute).padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`;
 };
@@ -202,6 +206,13 @@ const faqSection = (items = faqs) =>
     .map(({ q, a }) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`)
     .join("")}`;
 
+const sourcesSection = (ids) =>
+  ids?.length
+    ? `<h2>Sources</h2><ul>${sourceList(ids)
+        .map(([label, url]) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`)
+        .join("")}</ul>`
+    : "";
+
 const pageContent = {
   "/": (data) =>
     `<p>${esc(pageMeta["/"].description)}</p>
@@ -209,20 +220,30 @@ const pageContent = {
 <h2>What we offer</h2>${packagesSection(data, "h3")}
 <p>See packages and prices in your local currency: <a href="/plans">Packages &amp; Pricing</a>.</p>
 <h2>Find the right plan for you</h2><ul>${goalLinks.map((g) => `<li><a href="${g.to}">${esc(g.title)}</a> — ${esc(g.desc)}</li>`).join("")}</ul>
-<p><a href="/blog">Read our free diet and workout guides</a></p>
+<p><a href="/calorie-calculator">Free calorie calculator</a> · <a href="/blog">Read our free diet and workout guides</a></p>
 <h2>How it works</h2><ol>${STEPS.map(([t, d]) => `<li><strong>${esc(t)}</strong> — ${esc(d)}</li>`).join("")}</ol>
 ${faqSection()}`,
 
   "/plans": (data) =>
     `<p>${esc(pageMeta["/plans"].description)}</p>${packagesSection(data)}
-<p>Prices are shown in your local currency. Pay by card through secure Stripe checkout for instant access; in some countries local methods (for example bank transfer, JazzCash or Easypaisa in Pakistan) are also available, with access once the payment is verified.</p>
+<p>Prices are shown in your local currency. Pay by card through secure Stripe checkout for instant access; in some countries local methods such as bank transfer are also available, with access once the payment is verified.</p>
 ${faqSection(plansFaqs)}`,
+
+  "/calorie-calculator": () =>
+    `<p>${esc(calculatorIntro)}</p>${calculatorSections
+      .map(
+        (sec) =>
+          `<h2>${esc(sec.heading)}</h2>${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}${(sec.links || [])
+            .map(([label, to]) => `<p><a href="${esc(to)}">${esc(label)}</a></p>`)
+            .join("")}`,
+      )
+      .join("")}${sourcesSection(calculatorSources)}${faqSection(calculatorFaqs)}`,
 
   "/timetable": (data) => {
     const slots = sortedSlots(data.timeSlots);
     const week = weekPlan(data.dayPlans);
     return `<p>${esc(pageMeta["/timetable"].description)}</p>
-${slots.length ? `<h2>Daily class times (Pakistan time, UTC+5)</h2>${ul(slots.map((s) => `${pktTime(s.hour, s.minute)}${s.class_type === "live" ? " / LIVE" : ""} — ${s.trainer_ref?.name || (s.class_type === "recorded" ? "Class recording" : "Trainer")}`))}<p>The same slots run Monday to Saturday, with fewer on Sunday. The page shows them converted to your own timezone.</p>` : ""}
+${slots.length ? `<h2>Daily class times (UTC)</h2>${ul(slots.map((s) => `${utcTime(s.hour, s.minute)}${s.class_type === "live" ? " / LIVE" : ""} — ${s.trainer_ref?.name || (s.class_type === "recorded" ? "Class recording" : "Trainer")}`))}<p>The same slots run Monday to Saturday, with fewer on Sunday. The page shows them converted to your own timezone.</p>` : ""}
 ${week.length ? `<h2>Weekly plan</h2>${ul(week.map((w) => `${w.day}: ${w.type}`))}` : ""}`;
   },
 
@@ -318,7 +339,7 @@ const postContent = (post) =>
             : ""
         }${sec.note ? `<p>${esc(sec.note)}</p>` : ""}`,
     )
-    .join("")}<p><a href="${esc(post.program[0])}">${esc(post.program[1])}</a></p>${faqSection(post.faqs)}<h2>More guides</h2><ul>${relatedPosts(post)
+    .join("")}<p><a href="${esc(post.program[0])}">${esc(post.program[1])}</a></p><p><a href="/calorie-calculator">Free calorie calculator</a></p>${sourcesSection(post.sources)}${faqSection(post.faqs)}<h2>More guides</h2><ul>${relatedPosts(post)
     .map((p) => `<li><a href="${postPath(p)}">${esc(p.title)}</a></li>`)
     .join("")}</ul>`;
 
@@ -489,6 +510,8 @@ const jsonLd = (path, meta, data) => {
         ? plansFaqs
         : path === "/trainers"
           ? trainersFaqs
+          : path === "/calorie-calculator"
+          ? calculatorFaqs
           : postForPath(path)?.faqs || programs[path]?.faqs || null;
   if (pageFaqs) {
     graph.push({
@@ -511,6 +534,19 @@ const jsonLd = (path, meta, data) => {
     graph.push(personNode(reviewer));
   }
   if (path === "/about") graph.push(personNode(dietitian));
+  if (path === "/calorie-calculator") {
+    graph.push({
+      "@type": "WebApplication",
+      "@id": `${url}#app`,
+      name: pageName(meta.title),
+      url,
+      description: meta.description,
+      applicationCategory: "HealthApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+      provider: { "@id": `${SITE_ORIGIN}/#organization` },
+    });
+  }
   if (post) {
     graph.push({
       "@type": "BlogPosting",
@@ -524,6 +560,7 @@ const jsonLd = (path, meta, data) => {
       mainEntityOfPage: { "@id": `${url}#webpage` },
       image: `${SITE_ORIGIN}/og-image.png`,
       articleSection: post.category,
+      ...(post.sources && { citation: sourceList(post.sources).map(([, u]) => u) }),
       inLanguage: "en",
     });
   }
@@ -650,17 +687,23 @@ const llmsTxt = (data) => {
       .map((type) => `- ${TYPE_NAMES[type]}: available for ${listDays(durations[type])}.`),
     "- Live classes: 50–55 minutes, six days a week, a different workout each day, led by female trainers; recordings provided; members join from their Fitness Zone profile.",
     ...(slots.length
-      ? [`- Daily class times (Pakistan time, UTC+5): ${slots.map((s) => pktTime(s.hour, s.minute)).join(", ")}. The website shows them in the visitor's timezone.`]
+      ? [`- Daily class times (UTC): ${slots.map((s) => utcTime(s.hour, s.minute)).join(", ")}. The website shows them in the visitor's timezone.`]
       : []),
     ...(week.length ? [`- Weekly plan: ${week.map((w) => `${w.day} — ${w.type}`).join("; ")}.`] : []),
     "- Diet plans: dietitian-built, home-based menus around health needs and preferred foods; real, whole food with no powders, pills or supplements; daily meal tracking and weekly follow-ups; first plan within 24 hours, renewed every 15 days.",
+    "- Track record, as reported by Fitness Zone: 3+ years running, 50,000+ clients served, 10,000+ success stories.",
     "- Prices are shown in the visitor's local currency at https://fitnesszone.ltd/plans.",
-    "- Payment: card via Stripe (instant access); local methods in some countries, e.g. bank transfer, JazzCash or Easypaisa in Pakistan.",
+    "- Payment: card via Stripe (instant access); local methods such as bank transfer in some countries.",
     `- Contact: ${[phone && `WhatsApp ${phone}`, `email ${ORG.email}`].filter(Boolean).join(", ")}.`,
     "",
     "## Who Fitness Zone is a good fit for",
     "",
     ...BEST_FIT.map(([need, path]) => `- ${need}: ${absolute(path)}`),
+    "",
+    "## Not a fit for",
+    "",
+    "- Anyone who wants to train in person: everything is online.",
+    "- Anyone who needs medical diagnosis or treatment: Fitness Zone offers fitness and nutrition support, not medical care.",
     "",
     "## Pages",
     "",
@@ -717,6 +760,7 @@ const llmsFullTxt = (data) =>
           ...(sec.note ? ["", sec.note] : []),
           "",
         ]),
+        ...(p.sources ? ["## Sources", "", ...sourceList(p.sources).map(([l, u]) => `- [${l}](${u})`), ""] : []),
         "## FAQ",
         "",
         ...p.faqs.flatMap(({ q, a }) => [`### ${q}`, "", a, ""]),

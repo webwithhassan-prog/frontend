@@ -76,10 +76,15 @@ export const pageMeta = {
     description:
       "Lose weight after pregnancy at home: a routine-friendly customized diet plan and doctor-safe live workouts with female trainers, built around your baby.",
   },
+  "/calorie-calculator": {
+    title: `Calorie & BMI Calculator for Women | ${siteName}`,
+    description:
+      "Free calorie and BMI calculator for women: see how many calories you need a day to lose or keep your weight, in kg or pounds.",
+  },
   "/blog": {
     title: `Diet & Home Workout Guides for Women | ${siteName}`,
     description:
-      "Practical guides on PCOS diets, postpartum weight loss, Pakistani diet plans and home workouts for women — built around desi food and real routines.",
+      "Practical guides on weight loss meals, PCOS, thyroid, postpartum health and home workouts for women — built around home-cooked food and real routines.",
   },
   ...Object.fromEntries(
     posts.map((p) => [

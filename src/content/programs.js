@@ -54,7 +54,7 @@ export const programs = {
       {
         heading: "A diet plan for weight loss you can actually follow",
         paragraphs: [
-          "Most diet plans for weight loss fail because they ask you to eat food you don't cook. Fitness Zone builds your meal plan for weight loss from your own home menu — whether you cook desi, Arabic or Western food — so it fits your family's meals instead of fighting them.",
+          "Most diet plans for weight loss fail because they ask you to eat food you don't cook. Fitness Zone builds your meal plan for weight loss from your own home menu — whatever cuisine you cook — so it fits your family's meals instead of fighting them.",
           "There are no starvation diets, shortcuts or supplements: real, sustainable results come from your kitchen and consistent habits.",
         ],
       },
@@ -143,7 +143,7 @@ export const programs = {
       {
         heading: "Home workouts for women, without the gym",
         paragraphs: [
-          "Every class is a home workout: you join live from your living room, wherever you are in the world. Class times are shown in local time for Pakistan, India, Saudi Arabia, the UAE, the UK and the US, or for wherever you're joining from.",
+          "Every class is a home workout: you join live from your living room, wherever you are in the world. Class times are shown in your own local time, in any country.",
           "It's a group class format with a trainer leading live, so you get the energy and accountability of a studio class without the commute — an online gym for women, at home.",
         ],
         links: [
@@ -355,7 +355,7 @@ export const programs = {
         heading: "Not a generic PCOD diet chart",
         paragraphs: [
           "A PCOD diet chart or PDF gives everyone the same list. Your plan starts from you: share your diagnosis — PCOS or PCOD, hypothyroidism or another thyroid condition, insulin resistance — any medication, your goal and the foods you eat, and your dietitian builds a home-based menu around it.",
-          "Because it's made from your own cuisine — desi, Arabic, Western or anything else — it's a plan you can keep following, not one you abandon after a week.",
+          "Because it's made from your own cuisine, whatever that is, it's a plan you can keep following, not one you abandon after a week.",
         ],
       },
       {
@@ -428,7 +428,7 @@ export const programs = {
       },
       {
         q: "Can I join from any country?",
-        a: "Yes — Pakistan, India, the UK, the Gulf or anywhere else. Everything happens online, prices are shown in your local currency, and your plan uses the food you cook at home.",
+        a: "Yes. Everything happens online, prices are shown in your local currency, and your plan uses the food you cook at home.",
       },
     ],
   },

@@ -36,13 +36,16 @@ const Trainers = () => {
   return (
     <>
       <section className="max-w-6xl mx-auto px-6 pt-20 pb-10">
+        <p className="font-display text-brand-orange-dark text-xs tracking-[0.2em] mb-3 text-center">
+          MEET THE TEAM
+        </p>
         <motion.h1
-          className="font-display text-3xl md:text-4xl text-brand-blue text-center mb-4"
+          className="font-display text-3xl md:text-4xl text-brand-blue text-center mb-4 text-balance"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          MEET THE TEAM
+          Female Fitness Trainers Online for Women
         </motion.h1>
         <p className="text-brand-blue/75 text-center max-w-2xl mx-auto mb-12">
           {trainersIntro}
