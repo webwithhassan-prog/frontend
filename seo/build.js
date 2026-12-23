@@ -18,7 +18,8 @@
 import { getPageMeta, pageMeta, SITE_ORIGIN } from "../src/utils/pageMeta.js";
 import { faqs, plansFaqs } from "../src/content/faq.js";
 import { programs } from "../src/content/programs.js";
-import { posts, postBySlug, postPath, sectionId } from "../src/content/blog.js";
+import { posts, postBySlug, postPath, sectionId, relatedPosts } from "../src/content/blog.js";
+import { goalLinks } from "../src/content/goals.js";
 import { dietitian, reviewers } from "../src/content/team.js";
 import { trainersIntro, trainersSections, trainersLinks, trainersFaqs } from "../src/content/trainers.js";
 import { optimizeCloudinaryUrl } from "../src/utils/cloudinary.js";
@@ -207,6 +208,8 @@ const pageContent = {
 <p>3+ years running · 50,000+ clients served · 10,000+ success stories · 24/7 support.</p>
 <h2>What we offer</h2>${packagesSection(data, "h3")}
 <p>See packages and prices in your local currency: <a href="/plans">Packages &amp; Pricing</a>.</p>
+<h2>Find the right plan for you</h2><ul>${goalLinks.map((g) => `<li><a href="${g.to}">${esc(g.title)}</a> — ${esc(g.desc)}</li>`).join("")}</ul>
+<p><a href="/blog">Read our free diet and workout guides</a></p>
 <h2>How it works</h2><ol>${STEPS.map(([t, d]) => `<li><strong>${esc(t)}</strong> — ${esc(d)}</li>`).join("")}</ol>
 ${faqSection()}`,
 
@@ -315,7 +318,9 @@ const postContent = (post) =>
             : ""
         }${sec.note ? `<p>${esc(sec.note)}</p>` : ""}`,
     )
-    .join("")}<p><a href="${esc(post.program[0])}">${esc(post.program[1])}</a></p>${faqSection(post.faqs)}`;
+    .join("")}<p><a href="${esc(post.program[0])}">${esc(post.program[1])}</a></p>${faqSection(post.faqs)}<h2>More guides</h2><ul>${relatedPosts(post)
+    .map((p) => `<li><a href="${postPath(p)}">${esc(p.title)}</a></li>`)
+    .join("")}</ul>`;
 
 const blogIndexContent = () =>
   `<p>${esc(pageMeta["/blog"].description)}</p>${posts
@@ -720,9 +725,14 @@ const llmsFullTxt = (data) =>
     .join("\n\n")}`.trim() + "\n";
 
 const sitemapXml = () => {
-  const today = new Date().toISOString().slice(0, 10);
+  // lastmod only where the real date is known (the guides). Stamping every
+  // page with the build date teaches search engines to ignore the field.
+  const lastmod = (path) => {
+    const post = postForPath(path);
+    return post ? `\n    <lastmod>${post.updated}</lastmod>` : "";
+  };
   const urls = indexable()
-    .map(([path]) => `  <url>\n    <loc>${absolute(path)}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`)
+    .map(([path]) => `  <url>\n    <loc>${absolute(path)}</loc>${lastmod(path)}\n  </url>`)
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 };

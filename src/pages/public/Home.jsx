@@ -21,6 +21,7 @@ import TestimonialsSlider from "../../components/common/TestimonialsSlider";
 import HomeReviews from "../../components/common/HomeReviews";
 import AchievementMarquee from "../../components/common/AchievementMarquee";
 import ComboPlans from "../../components/common/ComboPlans";
+import GoalLinks from "../../components/common/GoalLinks";
 import QuickLinks from "../../components/common/QuickLinks";
 import FaqSection from "../../components/common/FaqSection";
 import CardSlider from "../../components/common/CardSlider";
@@ -447,6 +448,7 @@ const Home = () => {
       </section>
       <QuickLinks />
       <ComboPlans />
+      <GoalLinks />
       {/* Session Demos — blue background to keep the page's alternating
           light/blue rhythm after the light Combo Plans section. */}
       {/* Shown (with a placeholder) while the videos load, so the sections

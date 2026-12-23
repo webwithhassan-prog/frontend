@@ -3,10 +3,10 @@ import { ArrowRight, Check, Info } from "lucide-react";
 import Button from "../../components/common/Button";
 import FaqSection from "../../components/common/FaqSection";
 import {
-  posts,
   postBySlug,
   postPath,
   readingMinutes,
+  relatedPosts,
   sectionId,
 } from "../../content/blog";
 import { reviewers } from "../../content/team";
@@ -28,7 +28,7 @@ const BlogPost = () => {
 
   const [programPath, programLabel] = post.program;
   const reviewer = reviewers[post.reviewedBy];
-  const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const related = relatedPosts(post);
 
   return (
     <>
