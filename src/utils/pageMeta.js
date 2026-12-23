@@ -74,7 +74,7 @@ export const pageMeta = {
   "/postpartum-weight-loss": {
     title: `Postpartum Weight Loss Program for New Moms | ${siteName}`,
     description:
-      "Lose weight after pregnancy at home: a routine-friendly customized diet plan and doctor-safe live workouts with female trainers, built around your baby.",
+      "Lose weight after pregnancy at home: a customized diet plan and live home workouts with female trainers, to start once your doctor has cleared you.",
   },
   "/calorie-calculator": {
     title: `Calorie & BMI Calculator for Women | ${siteName}`,

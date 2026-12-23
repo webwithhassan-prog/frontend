@@ -218,7 +218,11 @@ const BlogPost = () => {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button to={programPath}>
-              See the {programLabel.toLowerCase()}
+              See the{" "}
+              {/* Keep names like PCOS in capitals. */}
+              {/^[A-Z][a-z]/.test(programLabel)
+                ? programLabel[0].toLowerCase() + programLabel.slice(1)
+                : programLabel}
             </Button>
             <Button to="/calorie-calculator" variant="secondary">
               Free calorie calculator

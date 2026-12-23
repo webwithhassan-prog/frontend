@@ -17,7 +17,7 @@ export const calculatorSections = [
   {
     heading: "Why some women have lower BMI limits",
     paragraphs: [
-      "People from South Asian, Middle Eastern, Chinese, other Asian, Black African and African-Caribbean backgrounds tend to develop problems such as type 2 diabetes at a lower weight. For these groups, UK health guidance counts a BMI of 23 as overweight and 27.5 as obese, instead of 25 and 30.",
+      "People from South Asian, Middle Eastern, Chinese, other Asian, Black African and African-Caribbean backgrounds tend to develop problems such as type 2 diabetes at a lower weight. For these groups, health guidance counts a BMI of 23 as overweight and 27.5 as obese, instead of 25 and 30.",
       "BMI is only a guide. It can't tell muscle from fat, and it isn't meant for use in pregnancy.",
     ],
   },

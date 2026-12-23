@@ -30,18 +30,18 @@ export const posts = [
     program: ["/plans", "Packages"],
     sources: ["nhsActivity"],
     intro:
-      "The best online fitness program for you is one you'll still be using in three months. That depends less on the brand and more on the format, the class times, who's teaching and whether it covers food as well as exercise. Fitness Zone runs one of these programs, so we've kept this checklist useful whichever one you choose.",
+      "The best online fitness program for you is one you'll still be using in three months. That depends less on the brand and more on the format, the class times, who's teaching and whether it covers food as well as exercise. We run one of these programs ourselves, but you can use this checklist to compare any of them.",
     sections: [
       {
         heading: "Which type of online program suits you?",
         table: {
           head: ["Type", "Good for", "Less good for"],
           rows: [
-            ["Free videos", "Trying exercise at no cost", "Staying consistent, or knowing what to do next"],
-            ["Workout app", "Exercising at any time, on your own", "Women who need someone expecting them"],
-            ["Live group classes", "Routine, energy and a real trainer", "Very irregular schedules, unless recordings are included"],
-            ["One-to-one coaching", "Injuries or very specific goals", "Smaller budgets"],
-            ["Diet plan with workouts", "Losing weight, where food matters most", "Women who only want exercise"],
+            ["Free YouTube videos", "Trying a workout before you pay for a program", "Staying consistent, or knowing what to do next"],
+            ["Workout app", "Exercising alone, at any time of day", "Staying motivated without a trainer"],
+            ["Live group classes", "A fixed routine, with a trainer leading you live", "Changing schedules, unless you also get recordings"],
+            ["One-to-one coaching", "Personal attention, or a very specific goal", "Keeping the cost low"],
+            ["Diet plan with workouts", "Losing weight, because food and exercise work together", "Women who only want to exercise"],
           ],
         },
       },
@@ -51,8 +51,8 @@ export const posts = [
           "Class times in your own time zone, and whether you get recordings if you miss one.",
           "Who teaches the classes. If you'd rather train with women, check that every trainer is a woman.",
           "Who writes the diet plan, and what qualification they have.",
-          "Whether the food plan uses meals you already cook, or relies on powders and supplements.",
-          "The full price, how long it lasts, and the refund policy.",
+          "Whether the diet plan uses food you already cook, or needs powders and supplements.",
+          "The full price, how many days you get for it, and the refund policy.",
           "A real way to contact them, such as WhatsApp or email, and a registered business name.",
         ],
       },
@@ -70,7 +70,7 @@ export const posts = [
       {
         heading: "How much exercise should the program include?",
         paragraphs: [
-          "UK health guidance for adults is at least 150 minutes of moderate activity a week, plus strengthening exercises for all the major muscles on at least two days. A good program gives you a mix of both, with easier versions of each move.",
+          "Health guidance for adults is at least 150 minutes of moderate activity a week, plus strengthening exercises for all the major muscles on at least two days. A good program gives you a mix of both, with easier versions of each move.",
         ],
       },
       {
@@ -96,7 +96,7 @@ export const posts = [
       },
       {
         q: "Should I choose a diet plan, workouts or both?",
-        a: "If your main goal is losing weight, start with food or choose both. If you're happy with your weight and want strength and energy, workouts alone can be enough.",
+        a: "If your main goal is losing weight, start with a diet plan, or choose both. If you're happy with your weight and want strength and energy, workouts alone can be enough.",
       },
     ],
   },
@@ -120,7 +120,7 @@ export const posts = [
         heading: "Why diet matters so much with PCOS",
         paragraphs: [
           "Many women with PCOS (polycystic ovary syndrome, also called PCOD, and now renamed PMOS by the NHS) have insulin resistance: the body needs more insulin than usual to handle the sugar from food. Higher insulin can push the ovaries to make more androgens, which is linked to irregular periods, acne, unwanted hair and weight that's hard to shift — especially around the belly.",
-          "The encouraging part is how little it can take. Losing around 5–10% of your body weight — 4 to 8 kg for someone who weighs 80 kg — is widely reported to improve periods, insulin levels and other symptoms. You don't have to reach a 'perfect' weight to feel the difference.",
+          "Even a small loss can help. Losing around 5–10% of your body weight — 4 to 8 kg for someone who weighs 80 kg — is widely reported to improve periods, insulin levels and other symptoms. You don't have to reach a 'perfect' weight to feel the difference.",
         ],
       },
       {
@@ -189,17 +189,18 @@ export const posts = [
       {
         heading: "Movement: the other half of PCOS care",
         paragraphs: [
-          "Exercise improves how your body responds to insulin even before the scale moves. The general guidance for adults is at least 150 minutes of moderate activity a week — a brisk 30-minute walk five days a week counts — plus strength training on two days.",
+          "Exercise improves how your body responds to insulin, even before you lose any weight. The general guidance for adults is at least 150 minutes of moderate activity a week — a brisk 30-minute walk five days a week counts — plus strength training on two days.",
           "Strength work matters with PCOS because muscle uses blood sugar. Squats, lunges, push-ups against a wall and glute bridges at home are a good start.",
         ],
       },
       {
         heading: "PCOS diet myths",
+        avoid: true,
         bullets: [
-          '"You must stop eating bread and rice." The portion and the type of grain matter far more than cutting them out.',
-          '"Dairy and gluten are banned." There\'s no need to cut them unless you have a diagnosed intolerance or your doctor advises it.',
-          '"A PCOS tea or supplement will fix it." None replaces a balanced diet, movement and medical care.',
-          '"Skipping breakfast helps." For many women it leads to bigger cravings later in the day.',
+          'Myth: "You must stop eating bread and rice." In fact, the portion and the type of grain matter far more than cutting them out.',
+          'Myth: "Dairy and gluten are banned." In fact, there\'s no need to cut them unless you have a diagnosed intolerance or your doctor advises it.',
+          'Myth: "A PCOS tea or supplement will fix it." In fact, none replaces a balanced diet, movement and medical care.',
+          'Myth: "Skipping breakfast helps." In fact, for many women it leads to bigger cravings later in the day.',
         ],
       },
       {
@@ -265,14 +266,14 @@ export const posts = [
         paragraphs: [
           "Aim for slow and steady: around half a kilo (about 1 lb) a week. Losing weight faster than that, or eating very little, can lower your energy and may reduce your milk supply.",
           "Breastfeeding uses energy — roughly 400–500 extra calories a day. Most guidance advises breastfeeding mothers not to go much below about 1,800 calories a day without medical advice. That's why crash diets and long fasts are a bad fit right now.",
-          "Most women lose pregnancy weight gradually over six months to a year. That's normal, not slow.",
+          "Most women lose pregnancy weight gradually over six months to a year. That's a normal pace.",
         ],
       },
       {
-        heading: "Rich foods and milk-boosting treats",
+        heading: "Do special foods help you make more milk?",
         paragraphs: [
           "Many families give new mothers rich, sweet foods, and shops sell lactation cookies and teas. There's little evidence they increase milk supply, and many are high in sugar, butter and calories.",
-          "You don't have to refuse them. Enjoy a small portion as part of your day rather than on top of three full meals, and lean on regular food — eggs, chicken, fish, beans, vegetables, whole grains and yogurt — for your actual nourishment. Check with your doctor or midwife before using herbal teas or supplements while breastfeeding.",
+          "You can still enjoy a small portion, but count it as part of your day's food, not an extra. Get most of your nourishment from regular food: eggs, chicken, fish, beans, vegetables, whole grains and yogurt. Check with your doctor or midwife before using herbal teas or supplements while breastfeeding.",
         ],
       },
       {
@@ -283,7 +284,7 @@ export const posts = [
           "Iron-rich food — meat, beans, lentils, spinach and eggs — especially if you lost a lot of blood at delivery.",
           "Whole grains — wholegrain bread, oats and brown rice rather than white flour.",
           "Plenty of vegetables and fruit for fibre, which also helps with constipation after birth.",
-          "Water by your side whenever you feed, and drink to thirst.",
+          "Water by your side whenever you feed. Drink whenever you're thirsty.",
         ],
       },
       {
@@ -486,14 +487,14 @@ export const posts = [
     program: ["/online-diet-plan", "Customized online diet plan"],
     sources: ["harvardPlate"],
     intro:
-      "You don't need special products or a separate menu from your family to lose weight. This 7-day plan uses ordinary food you can buy almost anywhere, and every meal can be changed to suit your own cuisine. Use it as a starting point and adjust the portions to your hunger and routine.",
+      "You don't need special products to lose weight, or to cook separately from your family. This 7-day plan uses ordinary food you can buy almost anywhere, and every meal can be changed to suit your own cuisine. Use it as a starting point and adjust the portions to your hunger and routine.",
     sections: [
       {
         heading: "The plate rule behind every meal",
         bullets: [
           "Half the plate: vegetables or salad.",
           "A quarter: protein, such as chicken, fish, eggs, beans, lentils, tofu or yogurt.",
-          "A quarter: rice, bread, pasta, potatoes or another grain, wholegrain when you can.",
+          "A quarter: rice, bread, pasta or potatoes. Choose wholegrain when you can.",
           "A small amount of healthy fat, such as olive oil, nuts or avocado.",
         ],
       },
@@ -585,10 +586,10 @@ export const posts = [
       {
         heading: "How to keep going after week one",
         bullets: [
-          "Repeat the meals you enjoyed and replace the rest.",
+          "Repeat the meals you enjoyed and swap the ones you didn't.",
           "Weigh yourself once a week, at the same time of day.",
           "Add a brisk walk or a home workout on most days.",
-          "If nothing changes after 3–4 weeks, check cooking oil, sugary drinks and portions first.",
+          "If nothing changes after 3–4 weeks, look first at how much cooking oil you use, sugary drinks and portion sizes.",
         ],
       },
     ],
@@ -664,8 +665,8 @@ export const posts = [
           rows: [
             ["Apple", "1 medium", "95"],
             ["Banana", "1 medium", "105"],
-            ["Avocado", "Half", "160"],
-            ["Almonds", "10", "70"],
+            ["Avocado", "Half a medium one", "160"],
+            ["Almonds", "10 nuts", "70"],
             ["Olive or cooking oil", "1 tablespoon", "120"],
             ["Butter", "1 tablespoon", "100"],
           ],
@@ -678,7 +679,7 @@ export const posts = [
           rows: [
             ["Cheese pizza", "1 slice", "285"],
             ["Chicken biryani", "1 cup", "290 or more"],
-            ["Samosa", "1, depending on size", "80–310"],
+            ["Samosa", "1 small to large", "80–310"],
             ["Cola", "1 can (330 ml)", "140"],
             ["Sugar", "1 teaspoon", "16"],
           ],
@@ -695,7 +696,7 @@ export const posts = [
         ],
       },
       {
-        heading: "Simple ways to cut calories without a new menu",
+        heading: "Simple ways to cut calories and keep your usual meals",
         bullets: [
           "Measure oil with a spoon instead of pouring from the bottle.",
           "Fill half your plate with vegetables before adding anything else.",
@@ -713,7 +714,7 @@ export const posts = [
     faqs: [
       {
         q: "Is bread or rice better for weight loss?",
-        a: "Neither is better on its own. The portion decides it: a slice of wholegrain bread has about 80 calories and a cup of cooked rice about 205. Wholegrain versions have more fibre, which helps you stay full.",
+        a: "Neither is better on its own. What matters is how much you eat: a slice of wholegrain bread has about 80 calories and a cup of cooked rice about 205. Wholegrain versions have more fibre, which helps you stay full.",
       },
       {
         q: "Which foods are low in calories but filling?",
@@ -749,7 +750,7 @@ export const posts = [
         heading: "Why weight is harder to lose with hypothyroidism",
         paragraphs: [
           "Thyroid hormones help set how fast your body uses energy. When levels are low, that slows down, and many women feel tired, cold and heavier than usual. Some of the gain is often water rather than fat.",
-          "Once treatment brings your levels back to normal, weight loss works much as it does for anyone else: slightly less energy in, regular movement and patience. That's why testing and the right dose come first, and diet second.",
+          "Once treatment brings your levels back to normal, weight loss works much as it does for anyone else: eating slightly less than you use, moving regularly and being patient. That's why testing and the right dose come first, and diet second.",
         ],
       },
       {
@@ -820,7 +821,7 @@ export const posts = [
     faqs: [
       {
         q: "Can I lose weight with hypothyroidism?",
-        a: "Yes. Once your thyroid levels are well controlled with treatment, eating a little less energy than you use, getting enough protein and moving regularly work as they do for other women.",
+        a: "Yes. Once your thyroid levels are well controlled with treatment, eating slightly fewer calories than you use, getting enough protein and moving regularly work as they do for other women.",
       },
       {
         q: "Can I drink coffee or tea after my thyroid tablet?",
@@ -902,9 +903,10 @@ export const posts = [
       },
       {
         heading: "What doesn't work on its own",
+        avoid: true,
         bullets: [
           "Hundreds of crunches: they strengthen muscle but don't burn the fat above it.",
-          "Green tea, lemon water and detox drinks: fine as a drink, not a treatment.",
+          "Green tea, lemon water and detox drinks: fine to drink, but they don't burn fat.",
           "Waist trainers and sweat belts: they squeeze and make you sweat, and the change is temporary.",
           "Skipping meals: it often ends in overeating at night.",
         ],

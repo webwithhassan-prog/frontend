@@ -54,14 +54,14 @@ export const programs = {
       {
         heading: "A diet plan for weight loss you can actually follow",
         paragraphs: [
-          "Most diet plans for weight loss fail because they ask you to eat food you don't cook. Fitness Zone builds your meal plan for weight loss from your own home menu — whatever cuisine you cook — so it fits your family's meals instead of fighting them.",
+          "Many diet plans for weight loss are hard to follow because they ask you to eat food you don't normally cook. Fitness Zone builds your meal plan for weight loss from your own home menu — whatever cuisine you cook — so it fits your family's meals instead of fighting them.",
           "There are no starvation diets, shortcuts or supplements: real, sustainable results come from your kitchen and consistent habits.",
         ],
       },
       {
         heading: "Diet plan and workouts together",
         paragraphs: [
-          "Want faster, steadier results? The Both Combined package pairs your customized diet plan with live online workout classes led by female trainers — one package, one price.",
+          "Want to work on food and exercise together? The Both Combined package pairs your customized diet plan with live online workout classes led by female trainers — one package, one price.",
         ],
         links: [
           ["See live online workout classes", "/online-workout-classes"],
@@ -194,7 +194,7 @@ export const programs = {
     eyebrow: "POSTPARTUM RECOVERY",
     title: "Postpartum Weight Loss Program for New Moms",
     intro:
-      "Fitness Zone helps new moms lose weight after pregnancy at home, with a routine-friendly customized diet plan and doctor-safe home workouts led by female trainers. Classes run several times a day with recordings, so your plan fits around your baby — not the other way round.",
+      "Fitness Zone helps new moms lose weight after pregnancy at home, with a customized diet plan and live home workouts led by female trainers, which you start once your doctor has cleared you. Classes run several times a day with recordings, so your plan fits around your baby.",
     packageType: "combo",
     serviceType: "Online postpartum weight loss program",
     sections: [
@@ -204,7 +204,7 @@ export const programs = {
           "Train at home — no gym, no travel, no childcare to arrange",
           "Several live class times every day, plus recordings for broken nights",
           "Female trainers, and workouts suited to varying fitness levels",
-          "A routine-friendly diet plan after delivery, made from the home food you already cook",
+          "A diet plan for after delivery, made from the home food you already cook",
           "No crash diets, powders or supplements",
         ],
       },
@@ -214,7 +214,7 @@ export const programs = {
         steps: [
           [
             "Share your health details",
-            "Include that you've recently given birth, how, and whether you're breastfeeding.",
+            "Tell us when you gave birth, whether you had a C-section, and whether you're breastfeeding.",
           ],
           [
             "Get your diet plan within 24 hours",
@@ -445,8 +445,8 @@ export const programs = {
       {
         heading: "A weight loss plan for women over 40 and 50",
         paragraphs: [
-          "Weight that used to shift often stops shifting after 40, and the diets that once worked stop working. A plan built around you — not a generic diet — is what makes the difference.",
-          "Share where you are — perimenopause, menopause, insulin resistance, any other health conditions or medication — and your dietitian builds your plan around it.",
+          "Losing weight often gets harder after 40, and a diet that worked before may not work now. That's why your plan is built around you, not taken from a generic diet.",
+          "Tell us if you're in perimenopause or menopause, or have insulin resistance, any other health condition or medication, and your dietitian builds your plan around it.",
         ],
       },
       {
