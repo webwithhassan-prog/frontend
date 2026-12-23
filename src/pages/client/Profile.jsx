@@ -37,6 +37,7 @@ import YouTubeFacade from "../../components/common/YouTubeFacade";
 import ProgressChart from "../../components/client/ProgressChart";
 import FirstWeekChecklist from "../../components/client/FirstWeekChecklist";
 import InstallAppCard from "../../components/client/InstallAppCard";
+import CalculatorCard from "../../components/client/CalculatorCard";
 
 // A class's start as Pakistan-time "HH:MM" — the key for "Remind me".
 const pktTimeKey = (datetime) =>
@@ -1492,6 +1493,9 @@ const Profile = () => {
               </AnimatePresence>
             </>
           )}
+
+          {/* Open to every client, whatever they bought. */}
+          <CalculatorCard hasDietplan={hasDietplan} />
 
           {/* E-books and courses — after the services clients use daily.
               Clients who own none get a single line at the very bottom of

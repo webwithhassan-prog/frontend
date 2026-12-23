@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import {
+  Calculator,
   CalendarClock,
   ClipboardCheck,
   ClipboardList,
@@ -24,6 +25,8 @@ const DashboardQuickLinks = ({
     const el = document.getElementById(id);
     if (!el) return;
     e.preventDefault();
+    // The calculator is folded away until someone asks for it.
+    if (el.tagName === "DETAILS") el.open = true;
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -44,6 +47,11 @@ const DashboardQuickLinks = ({
       anchor: "weekly-progress",
     },
     { label: "Today's log", icon: Footprints, anchor: "daily-log" },
+    {
+      label: "Calorie calculator",
+      icon: Calculator,
+      anchor: "calorie-calculator",
+    },
     { label: "Class times", icon: CalendarClock, to: "/timetable" },
     { label: "Packages", icon: Package, to: "/plans" },
     { label: "E-books", icon: BookOpen, to: "/ebooks" },
