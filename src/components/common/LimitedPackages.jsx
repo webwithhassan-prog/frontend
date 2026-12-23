@@ -53,7 +53,12 @@ const LimitedPackages = ({
       const until = p.available_until ? new Date(p.available_until).getTime() : 0;
       return from <= now && until > now;
     })
-    .sort((a, b) => new Date(a.available_until) - new Date(b.available_until));
+    // Ending soonest first; sold-out offers last.
+    .sort(
+      (a, b) =>
+        (a.seats_left === 0) - (b.seats_left === 0) ||
+        new Date(a.available_until) - new Date(b.available_until),
+    );
 
   if (live.length === 0) return null;
 
@@ -78,12 +83,17 @@ const LimitedPackages = ({
           const until = new Date(plan.available_until).getTime();
           const from = plan.available_from;
           const key = `limited-${plan._id}`;
+          // null/undefined = no seat limit.
+          const seatsLeft = plan.seats_left ?? null;
+          const soldOut = seatsLeft === 0;
           const title = plan.offer_title || `${plan.duration_days} Days Special`;
 
           return (
             <Card
               key={plan._id}
-              className="w-full sm:w-[340px] flex flex-col border-brand-orange border-2 shadow-xl"
+              className={`w-full sm:w-[340px] flex flex-col border-2 ${
+                soldOut ? "border-brand-blue-pale" : "border-brand-orange shadow-xl"
+              }`}
             >
               <div className="flex items-start justify-between gap-2 mb-1">
                 <div>
@@ -92,9 +102,15 @@ const LimitedPackages = ({
                     {plan.duration_days} Days · {TYPE_LABELS[plan.product_type]}
                   </p>
                 </div>
-                <span className="flex items-center gap-1 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap">
-                  <Timer size={11} aria-hidden="true" /> LIMITED OFFER
-                </span>
+                {soldOut ? (
+                  <span className="bg-brand-blue text-white text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap">
+                    SOLD OUT
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-1 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap">
+                    <Timer size={11} aria-hidden="true" /> LIMITED OFFER
+                  </span>
+                )}
               </div>
 
               <div className="flex items-center gap-2 flex-wrap">
@@ -113,25 +129,48 @@ const LimitedPackages = ({
                 </p>
               )}
 
-              <div
-                className="mt-3 rounded-xl bg-brand-orange/10 border border-brand-orange/30 px-3 py-2 text-center"
-                role="status"
-              >
-                <p className="text-xs text-brand-blue/80">
-                  Only {from ? `${formatDay(from)} – ` : "until "}
-                  {formatDay(plan.available_until)}
-                </p>
-                <p className="text-sm text-brand-blue">
-                  Ends in{" "}
-                  <span className="font-display tabular-nums text-brand-orange">
-                    {formatLeft(until - now)}
-                  </span>
-                </p>
-              </div>
+              {!soldOut && (
+                <div
+                  className="mt-3 rounded-xl bg-brand-orange/10 border border-brand-orange/30 px-3 py-2 text-center"
+                >
+                  <p className="text-xs text-brand-blue/80">
+                    Only {from ? `${formatDay(from)} – ` : "until "}
+                    {formatDay(plan.available_until)}
+                  </p>
+                  <p className="text-sm text-brand-blue">
+                    Ends in{" "}
+                    <span className="font-display tabular-nums text-brand-orange">
+                      {formatLeft(until - now)}
+                    </span>
+                  </p>
+                </div>
+              )}
+
+              {seatsLeft !== null && (
+                <div className="mt-3">
+                  <p className="text-sm font-semibold text-brand-blue text-center tabular-nums">
+                    {soldOut
+                      ? "All seats are taken"
+                      : `${seatsLeft === 1 ? "Last seat" : `${seatsLeft} seats`} left of ${plan.seats_total}`}
+                  </p>
+                  <div
+                    className="mt-1.5 h-1.5 rounded-full bg-brand-blue-pale overflow-hidden"
+                    aria-hidden="true"
+                  >
+                    <div
+                      className="h-full rounded-full bg-brand-orange"
+                      style={{
+                        width: `${Math.min(100, (1 - seatsLeft / plan.seats_total) * 100)}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
 
               {plan.diet_plans_included && plan.product_type !== "workout" ? (
                 <p className="text-sm text-brand-blue/70 mt-3">
-                  Includes {plan.diet_plans_included} diet plans
+                  Includes {plan.diet_plans_included} diet plan
+                  {plan.diet_plans_included === 1 ? "" : "s"}
                 </p>
               ) : null}
 
@@ -146,16 +185,22 @@ const LimitedPackages = ({
 
               <Button
                 onClick={() => onPay(plan)}
-                disabled={checkingOutKey === key}
+                disabled={soldOut || checkingOutKey === key}
                 className="w-full"
               >
-                {checkingOutKey === key ? "Redirecting..." : payLabel}
+                {soldOut
+                  ? "Sold Out"
+                  : checkingOutKey === key
+                    ? "Redirecting..."
+                    : payLabel}
               </Button>
-              <p className="text-[11px] text-brand-blue-light text-center mt-1.5">
-                Instant Access
-              </p>
+              {!soldOut && (
+                <p className="text-[11px] text-brand-blue-light text-center mt-1.5">
+                  Instant Access
+                </p>
+              )}
 
-              {manualMethods.length > 0 && (
+              {!soldOut && manualMethods.length > 0 && (
                 <>
                   <Button
                     onClick={() => onManualPay(plan, total)}

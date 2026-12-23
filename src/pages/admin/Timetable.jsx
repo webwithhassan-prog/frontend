@@ -16,6 +16,7 @@ import api from "../../services/api";
 import Button from "../../components/common/Button";
 import Loader from "../../components/common/Loader";
 import Modal from "../../components/admin/Modal";
+import ClassTime from "../../components/common/ClassTime";
 
 // Monday first, as the admin reads the week; values are JS day numbers
 // (0 = Sunday), matching the server.
@@ -57,6 +58,10 @@ const cancelReasons = [
   "Other",
 ];
 
+// Who a slot or session is with, for the admin's lists.
+const slotName = (s) =>
+  s.trainer_ref?.name || (s.class_type === "recorded" ? "Class recording" : "No trainer");
+
 const StaticCard = ({ children }) => (
   <div className="bg-white border border-brand-blue-pale rounded-2xl shadow-md p-6 overflow-x-auto">
     {children}
@@ -79,6 +84,7 @@ const Timetable = () => {
   const [isSlotModalOpen, setIsSlotModalOpen] = useState(false);
   const [editingSlotId, setEditingSlotId] = useState(null);
   const [slotForm, setSlotForm] = useState({
+    class_type: "live",
     trainer_ref: "",
     time: "",
   });
@@ -209,14 +215,15 @@ const Timetable = () => {
   const openAddSlotModal = () => {
     setEditingSlotId(null);
     // New classes usually run Monday to Saturday; Sunday has its own few.
-    setSlotForm({ trainer_ref: "", time: "", days: [1, 2, 3, 4, 5, 6], class_zoom_url: "" });
+    setSlotForm({ class_type: "live", trainer_ref: "", time: "", days: [1, 2, 3, 4, 5, 6], class_zoom_url: "" });
     setIsSlotModalOpen(true);
   };
 
   const openEditSlotModal = (slot) => {
     setEditingSlotId(slot._id);
     setSlotForm({
-      trainer_ref: slot.trainer_ref?._id || slot.trainer_ref,
+      class_type: slot.class_type || "live",
+      trainer_ref: slot.trainer_ref?._id || "",
       time: `${String(slot.hour).padStart(2, "0")}:${String(slot.minute).padStart(2, "0")}`,
       days: [...daysOf(slot)],
       class_zoom_url: slot.class_zoom_url || "",
@@ -243,7 +250,8 @@ const Timetable = () => {
     }
     const [hour, minute] = slotForm.time.split(":").map(Number);
     const payload = {
-      trainer_ref: slotForm.trainer_ref,
+      class_type: slotForm.class_type,
+      trainer_ref: slotForm.trainer_ref || null,
       hour,
       minute,
       days: slotForm.days,
@@ -267,7 +275,7 @@ const Timetable = () => {
   };
 
   const handleDeleteSlot = async (slot) => {
-    if (!window.confirm(`Delete the ${formatTime(slot.hour, slot.minute)} class (${slot.trainer_ref?.name || "trainer"})? Its upcoming sessions are removed too.`)) return;
+    if (!window.confirm(`Delete the ${formatTime(slot.hour, slot.minute)} class (${slotName(slot)})? Its upcoming sessions are removed too.`)) return;
     try {
       await api.delete(`/time-slots/${slot._id}`);
       toast.success("Time slot removed");
@@ -520,15 +528,18 @@ const Timetable = () => {
                                 {c.type}
                               </p>
                               <p className="text-brand-blue-light text-xs">
-                                {new Date(c.datetime).toLocaleTimeString(
-                                  undefined,
-                                  {
-                                    hour: "2-digit",
-                                    minute: "2-digit",
-                                    hour12: true,
-                                  },
-                                )}{" "}
-                                — {c.trainer_ref?.name || "—"}
+                                <ClassTime
+                                  time={new Date(c.datetime).toLocaleTimeString(
+                                    undefined,
+                                    {
+                                      hour: "2-digit",
+                                      minute: "2-digit",
+                                      hour12: true,
+                                    },
+                                  )}
+                                  type={c.class_type}
+                                />{" "}
+                                — {slotName(c)}
                               </p>
                               {c.status === "cancelled" && (
                                 <p className="text-red-500 text-xs mt-0.5">
@@ -629,7 +640,7 @@ const Timetable = () => {
             </Button>
           </div>
           <p className="text-brand-blue-light text-sm mb-4">
-            Each class time, the days it runs on and its Zoom link. Untick Sunday on classes that don't run then.
+            Each class time, whether it's live or recorded, the days it runs on and its Zoom link. Untick Sunday on classes that don't run then.
           </p>
           <div className="mb-12">
             <StaticCard>
@@ -655,10 +666,13 @@ const Timetable = () => {
                         className="border-b border-brand-blue-pale/60"
                       >
                         <td className="py-3 px-2 font-medium text-brand-blue">
-                          {slot.trainer_ref?.name || "—"}
+                          {slotName(slot)}
                         </td>
                         <td className="py-3 px-2 text-brand-blue-light">
-                          {formatTime(slot.hour, slot.minute)}
+                          <ClassTime
+                            time={formatTime(slot.hour, slot.minute)}
+                            type={slot.class_type}
+                          />
                         </td>
                         <td className="py-3 px-2 text-brand-blue-light">
                           {daysLabel(daysOf(slot))}
@@ -679,14 +693,14 @@ const Timetable = () => {
                             <button
                               onClick={() => openEditSlotModal(slot)}
                               className="text-brand-blue-light hover:text-brand-blue rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
-                              aria-label={`Edit ${slot.trainer_ref?.name || "time slot"} slot`}
+                              aria-label={`Edit the ${formatTime(slot.hour, slot.minute)} ${slotName(slot)} slot`}
                             >
                               <Pencil size={16} />
                             </button>
                             <button
                               onClick={() => handleDeleteSlot(slot)}
                               className="text-red-400 hover:text-red-600 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
-                              aria-label={`Delete ${slot.trainer_ref?.name || "time slot"} slot`}
+                              aria-label={`Delete the ${formatTime(slot.hour, slot.minute)} ${slotName(slot)} slot`}
                             >
                               <Trash2 size={16} />
                             </button>
@@ -730,19 +744,57 @@ const Timetable = () => {
         title={editingSlotId ? "Edit Time Slot" : "Add Time Slot"}
       >
         <form onSubmit={handleSaveSlot} className="space-y-4">
+          <fieldset>
+            <legend className="text-sm font-medium text-brand-blue mb-2">
+              Class type
+            </legend>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { value: "live", label: "Live", hint: "With a trainer" },
+                { value: "recorded", label: "Recorded", hint: "A class recording" },
+              ].map((t) => {
+                const on = slotForm.class_type === t.value;
+                return (
+                  <button
+                    key={t.value}
+                    type="button"
+                    onClick={() => setSlotForm((f) => ({ ...f, class_type: t.value }))}
+                    aria-pressed={on}
+                    className={`rounded-lg border px-4 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
+                      on
+                        ? "bg-brand-blue text-white border-brand-blue"
+                        : "bg-white text-brand-blue border-brand-blue-pale hover:border-brand-blue"
+                    }`}
+                  >
+                    <span className="block text-sm font-semibold">{t.label}</span>
+                    <span className={`block text-xs ${on ? "text-white/80" : "text-brand-blue-light"}`}>
+                      {t.hint}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
           <select
             name="trainer_ref"
+            aria-label="Trainer"
             value={slotForm.trainer_ref}
             onChange={handleSlotChange}
-            required
+            required={slotForm.class_type === "live"}
             className="w-full border border-brand-blue-pale rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-orange"
           >
-            <option value="">Select Trainer</option>
-            {trainers.map((t) => (
-              <option key={t._id} value={t._id}>
-                {t.name}
-              </option>
-            ))}
+            <option value="">
+              {slotForm.class_type === "live"
+                ? "Select Trainer"
+                : "No trainer name (optional)"}
+            </option>
+            {trainers
+              .filter((t) => !t.is_recording)
+              .map((t) => (
+                <option key={t._id} value={t._id}>
+                  {t.display_name || t.name}
+                </option>
+              ))}
           </select>
           <input
             type="time"
@@ -814,7 +866,7 @@ const Timetable = () => {
           <p className="text-sm text-brand-blue-light">
             {cancellingClass &&
               new Date(cancellingClass.datetime).toLocaleString()}{" "}
-            with {cancellingClass?.trainer_ref?.name || "—"}
+            — {cancellingClass && slotName(cancellingClass)}
           </p>
           <select
             value={cancelReason}

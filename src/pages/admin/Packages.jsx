@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Pencil, Trash2, Plus, Star, Timer } from "lucide-react";
+import { Minus, Pencil, Trash2, Plus, Star, Timer } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "../../services/api";
 import Card from "../../components/common/Card";
@@ -22,6 +22,8 @@ const emptyForm = {
   available_from: "",
   available_until: "",
   show_on_homepage: true,
+  seats_total: "",
+  reset_seats: false,
 };
 
 // <input type="datetime-local"> wants local time as "YYYY-MM-DDTHH:mm".
@@ -53,6 +55,9 @@ const limitedStatus = (plan) => {
   }
   if (!plan.available_until || new Date(plan.available_until).getTime() <= now) {
     return { label: "Ended — hidden", className: "bg-gray-200 text-gray-600" };
+  }
+  if (plan.seats_total != null && (plan.seats_taken || 0) >= plan.seats_total) {
+    return { label: "Sold out", className: "bg-red-100 text-red-700" };
   }
   return { label: "Live now", className: "bg-green-100 text-green-700" };
 };
@@ -99,6 +104,7 @@ const Packages = () => {
   const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [seatsBusyId, setSeatsBusyId] = useState(null);
 
   const fetchData = async () => {
     try {
@@ -144,6 +150,8 @@ const Packages = () => {
       available_from: toLocalInput(plan.available_from),
       available_until: toLocalInput(plan.available_until),
       show_on_homepage: plan.show_on_homepage !== false,
+      seats_total: plan.seats_total ?? "",
+      reset_seats: false,
     });
     setEditingId(plan._id);
     setIsModalOpen(true);
@@ -185,6 +193,11 @@ const Packages = () => {
           ? new Date(formData.available_until).toISOString()
           : null,
       show_on_homepage: formData.show_on_homepage,
+      seats_total:
+        formData.is_limited && formData.seats_total !== ""
+          ? Number(formData.seats_total)
+          : null,
+      reset_seats: formData.reset_seats,
     };
     setSaving(true);
     try {
@@ -203,6 +216,23 @@ const Packages = () => {
       setSaving(false);
     }
   };
+
+  // Website sales take their seat by themselves; these are for everything
+  // else (someone who paid on WhatsApp, a refund).
+  const handleSeats = async (plan, action) => {
+    setSeatsBusyId(plan._id);
+    try {
+      const { data } = await api.post(`/plans/${plan._id}/seats`, { action });
+      setPlans((list) => list.map((p) => (p._id === data._id ? data : p)));
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Couldn't change the seats"));
+      fetchData();
+    } finally {
+      setSeatsBusyId(null);
+    }
+  };
+
+  const editingPlan = plans.find((p) => p._id === editingId);
 
   const handleDelete = async (plan, label) => {
     if (
@@ -279,6 +309,13 @@ const Packages = () => {
                 .map((plan) => {
                   const status = limitedStatus(plan);
                   const label = typeLabel(plan.product_type);
+                  const taken = plan.seats_taken || 0;
+                  const seatsLeft =
+                    plan.seats_total != null
+                      ? Math.max(0, plan.seats_total - taken)
+                      : null;
+                  const seatButton =
+                    "flex items-center justify-center w-9 h-9 rounded-full border border-brand-blue-pale bg-white text-brand-blue hover:border-brand-blue disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange";
                   return (
                     <Card key={plan._id}>
                       <div className="flex items-start justify-between gap-2">
@@ -305,7 +342,7 @@ const Packages = () => {
                           </span>
                         ) : null}
                       </p>
-                      <p className="text-brand-blue-light text-xs mb-4">
+                      <p className="text-brand-blue-light text-xs mb-3">
                         {plan.available_from
                           ? formatWhen(plan.available_from)
                           : "From when saved"}{" "}
@@ -314,6 +351,44 @@ const Packages = () => {
                           ? formatWhen(plan.available_until)
                           : "no end set"}
                       </p>
+                      {seatsLeft === null ? (
+                        <p className="text-brand-blue-light text-xs mb-4">
+                          No seat limit
+                        </p>
+                      ) : (
+                        <div className="flex items-center justify-between gap-3 rounded-lg bg-brand-blue-pale/50 px-3 py-2 mb-4">
+                          <div>
+                            <p className="text-sm font-semibold text-brand-blue tabular-nums">
+                              {seatsLeft} of {plan.seats_total} seats left
+                            </p>
+                            <p className="text-xs text-brand-blue-light tabular-nums">
+                              {taken} taken
+                            </p>
+                          </div>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleSeats(plan, "take")}
+                              disabled={seatsBusyId === plan._id || seatsLeft === 0}
+                              className={seatButton}
+                              title="Take one seat off"
+                              aria-label="Take one seat off"
+                            >
+                              <Minus size={16} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleSeats(plan, "give")}
+                              disabled={seatsBusyId === plan._id || taken === 0}
+                              className={seatButton}
+                              title="Give one seat back"
+                              aria-label="Give one seat back"
+                            >
+                              <Plus size={16} />
+                            </button>
+                          </div>
+                        </div>
+                      )}
                       <div className="flex gap-3">
                         <button
                           onClick={() => openEditModal(plan)}
@@ -538,6 +613,47 @@ const Packages = () => {
                     className={inputClass}
                   />
                 </label>
+              </div>
+
+              <div>
+                <label className="block">
+                  <span className="block text-sm font-semibold text-brand-blue mb-1.5">
+                    Seats — optional
+                  </span>
+                  <input
+                    type="number"
+                    name="seats_total"
+                    min={1}
+                    step={1}
+                    inputMode="numeric"
+                    placeholder="e.g. 20 (empty = no limit)"
+                    value={formData.seats_total}
+                    onChange={handleChange}
+                    className={inputClass}
+                  />
+                </label>
+                <p className="text-xs text-brand-blue-light mt-1.5">
+                  One seat goes with every purchase. At 0 the offer shows as
+                  sold out and can&apos;t be bought.
+                </p>
+                {editingPlan?.seats_taken > 0 && (
+                  <label className="flex items-start gap-2.5 cursor-pointer mt-2">
+                    <input
+                      type="checkbox"
+                      name="reset_seats"
+                      checked={formData.reset_seats}
+                      onChange={handleChange}
+                      className="mt-1 accent-brand-orange"
+                    />
+                    <span className="text-sm text-brand-blue">
+                      Start the count again
+                      <span className="block text-xs text-brand-blue-light">
+                        {editingPlan.seats_taken} taken so far. Use this when
+                        you run the offer a second time.
+                      </span>
+                    </span>
+                  </label>
+                )}
               </div>
 
               <label className="flex items-start gap-2.5 cursor-pointer">

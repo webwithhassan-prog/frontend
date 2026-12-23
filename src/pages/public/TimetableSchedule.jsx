@@ -4,6 +4,7 @@ import { Sunrise, Sun, Sunset, Moon } from "lucide-react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import Card from "../../components/common/Card";
+import ClassTime from "../../components/common/ClassTime";
 import TimeZonePicker from "../../components/common/TimeZonePicker";
 import { useTimeZone } from "../../context/TimeZoneContext";
 import { placeName } from "../../utils/timezones";
@@ -137,6 +138,10 @@ const TimetableSchedule = () => {
     }))
     .filter((period) => period.slots.length > 0);
 
+  const recordedCount = daySlots.filter((s) => s.class_type === "recorded").length;
+  const liveCount = daySlots.length - recordedCount;
+  const plural = (n, word) => `${n} ${word} class${n === 1 ? "" : "es"}`;
+
   const weekPlans = dayDisplayOrder
     .map((dayIndex) => ({
       dayIndex,
@@ -155,8 +160,12 @@ const TimetableSchedule = () => {
         TIME SLOTS
       </motion.h1>
       <p className="text-brand-blue/70 text-center text-sm md:text-base mb-4">
-        Live online workout classes for women, led by female trainers. The same
-        classes run Monday to Saturday, with fewer on Sunday — join from your Profile once active.{" "}
+        Live online workout classes for women, led by female trainers
+        {timeSlots.some((s) => s.class_type === "recorded")
+          ? ", plus recorded classes through the day"
+          : ""}
+        . The same classes run Monday to Saturday, with fewer on Sunday — join
+        from your Profile once active.{" "}
         <Link
           to="/online-workout-classes"
           className="font-semibold text-brand-blue-light hover:text-brand-orange rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
@@ -209,6 +218,17 @@ const TimetableSchedule = () => {
             })}
           </div>
           <Card padding="p-3.5 sm:p-5" className="mb-8 md:mb-10">
+            {recordedCount > 0 && (
+              <p className="text-xs text-brand-blue/70 mb-3">
+                {liveCount > 0 && (
+                  <span className="font-semibold text-red-600">
+                    {plural(liveCount, "live")}
+                  </span>
+                )}
+                {liveCount > 0 && " · "}
+                {plural(recordedCount, "recorded")}
+              </p>
+            )}
             {slotsByPeriod.length === 0 ? (
               <p className="text-brand-blue/50 text-sm py-2">
                 {timeSlots.length === 0
@@ -223,17 +243,26 @@ const TimetableSchedule = () => {
                       <period.icon size={13} className="text-brand-orange" />
                       {period.label}
                     </p>
-                    <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
+                    <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                       {period.slots.map((slot) => (
                         <li
                           key={slot._id}
-                          className="rounded-xl bg-brand-blue-pale/50 border border-brand-blue-pale px-1.5 py-1.5 text-center"
+                          className={`rounded-xl border px-2 py-2 text-center ${
+                            slot.class_type === "live"
+                              ? "bg-white border-red-200"
+                              : "bg-brand-blue-pale/50 border-brand-blue-pale"
+                          }`}
                         >
-                          <p className="font-display text-sm text-brand-blue tabular-nums whitespace-nowrap">
-                            {formatSlotTime(slot.hour, slot.minute)}
+                          <p className="font-display text-sm text-brand-blue">
+                            <ClassTime
+                              className="justify-center"
+                              time={formatSlotTime(slot.hour, slot.minute)}
+                              type={slot.class_type}
+                            />
                           </p>
-                          <p className="text-[11px] text-brand-blue/60 truncate">
-                            {slot.trainer_ref?.name || "—"}
+                          <p className="text-xs text-brand-blue/70 break-words mt-0.5">
+                            {slot.trainer_ref?.name ||
+                              (slot.class_type === "recorded" ? "Class recording" : "—")}
                           </p>
                         </li>
                       ))}

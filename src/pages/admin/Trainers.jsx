@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Pencil, Trash2, Plus } from "lucide-react";
+import toast from "react-hot-toast";
 import api from "../../services/api";
 import Card from "../../components/common/Card";
 import Loader from "../../components/common/Loader";
 import Button from "../../components/common/Button";
 import Modal from "../../components/admin/Modal";
+import { getErrorMessage } from "../../utils/errors";
 
 const emptyForm = { name: "", specialty: "" };
 
@@ -15,13 +17,14 @@ const Trainers = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState(emptyForm);
+  const [saving, setSaving] = useState(false);
 
   const fetchTrainers = async () => {
     try {
       const res = await api.get("/trainers");
       setTrainers(res.data);
     } catch (err) {
-      console.error(err);
+      toast.error(getErrorMessage(err, "Couldn't load trainers"));
     } finally {
       setLoading(false);
     }
@@ -49,18 +52,32 @@ const Trainers = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (editingId) {
-      await api.put(`/trainers/${editingId}`, formData);
-    } else {
-      await api.post("/trainers", formData);
+    setSaving(true);
+    try {
+      if (editingId) {
+        await api.put(`/trainers/${editingId}`, formData);
+      } else {
+        await api.post("/trainers", formData);
+      }
+      toast.success(editingId ? "Trainer updated" : "Trainer added");
+      setIsModalOpen(false);
+      fetchTrainers();
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Couldn't save the trainer"));
+    } finally {
+      setSaving(false);
     }
-    setIsModalOpen(false);
-    fetchTrainers();
   };
 
-  const handleDelete = async (id) => {
-    await api.delete(`/trainers/${id}`);
-    fetchTrainers();
+  const handleDelete = async (trainer) => {
+    if (!window.confirm(`Delete ${trainer.name}? They disappear from the website straight away.`)) return;
+    try {
+      await api.delete(`/trainers/${trainer._id}`);
+      toast.success("Trainer deleted");
+      fetchTrainers();
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Couldn't delete the trainer"));
+    }
   };
 
   return (
@@ -89,8 +106,15 @@ const Trainers = () => {
               <h3 className="text-brand-blue font-bold text-lg">
                 {trainer.name}
               </h3>
-              <p className="text-brand-blue-light text-sm mt-1 mb-4">
+              <p className="text-brand-blue-light text-sm mt-1">
                 {trainer.specialty}
+              </p>
+              <p className="text-brand-blue-light text-xs mt-1 mb-4">
+                {trainer.is_recording
+                  ? "Not shown to clients — time slots are now marked Recorded in Timetable, so you can delete this."
+                  : trainer.display_name && trainer.display_name !== trainer.name
+                    ? `Clients see: ${trainer.display_name}`
+                    : ""}
               </p>
               <div className="flex gap-3">
                 <button
@@ -101,7 +125,7 @@ const Trainers = () => {
                   <Pencil size={18} />
                 </button>
                 <button
-                  onClick={() => handleDelete(trainer._id)}
+                  onClick={() => handleDelete(trainer)}
                   className="text-red-400 hover:text-red-600 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
                   aria-label={`Delete ${trainer.name}`}
                 >
@@ -122,7 +146,7 @@ const Trainers = () => {
           <input
             type="text"
             name="name"
-            placeholder="Name"
+            placeholder="Name, e.g. Miss Nukhba"
             value={formData.name}
             onChange={handleChange}
             required
@@ -137,8 +161,8 @@ const Trainers = () => {
             required
             className="w-full border border-brand-blue-pale rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-orange"
           />
-          <Button type="submit" className="w-full">
-            {editingId ? "Save Changes" : "Add Trainer"}
+          <Button type="submit" className="w-full" disabled={saving}>
+            {saving ? "Saving..." : editingId ? "Save Changes" : "Add Trainer"}
           </Button>
         </form>
       </Modal>

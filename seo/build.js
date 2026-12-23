@@ -219,7 +219,7 @@ ${faqSection(plansFaqs)}`,
     const slots = sortedSlots(data.timeSlots);
     const week = weekPlan(data.dayPlans);
     return `<p>${esc(pageMeta["/timetable"].description)}</p>
-${slots.length ? `<h2>Daily class times (Pakistan time, UTC+5)</h2>${ul(slots.map((s) => `${pktTime(s.hour, s.minute)} — ${s.trainer_ref?.name || "Trainer"}`))}<p>The same slots run every day. The page shows them converted to your own timezone.</p>` : ""}
+${slots.length ? `<h2>Daily class times (Pakistan time, UTC+5)</h2>${ul(slots.map((s) => `${pktTime(s.hour, s.minute)}${s.class_type === "live" ? " / LIVE" : ""} — ${s.trainer_ref?.name || (s.class_type === "recorded" ? "Class recording" : "Trainer")}`))}<p>The same slots run Monday to Saturday, with fewer on Sunday. The page shows them converted to your own timezone.</p>` : ""}
 ${week.length ? `<h2>Weekly plan</h2>${ul(week.map((w) => `${w.day}: ${w.type}`))}` : ""}`;
   },
 

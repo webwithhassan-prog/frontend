@@ -21,6 +21,7 @@ import Button from "../../components/common/Button";
 import FormImageActions from "../../components/client/FormImageActions";
 import ReviewCard from "../../components/client/ReviewCard";
 import DashboardQuickLinks from "../../components/client/DashboardQuickLinks";
+import ClassTime from "../../components/common/ClassTime";
 import TimeZonePicker from "../../components/common/TimeZonePicker";
 import { useTimeZone } from "../../context/TimeZoneContext";
 import { dateKeyIn } from "../../utils/timezones";
@@ -486,15 +487,22 @@ const Profile = () => {
       >
         <h3 className="font-display text-brand-blue text-sm mb-1">{c.type}</h3>
         <p className="text-brand-blue/70 text-xs mb-1">
-          with {c.trainer_ref?.name || "Fitness Zone Trainer"}
+          {c.trainer_ref?.name
+            ? `with ${c.trainer_ref.name}`
+            : c.class_type === "recorded"
+              ? "Class recording"
+              : "with Fitness Zone Trainer"}
         </p>
-        <p className="text-brand-blue/70 text-xs mb-4">
-          {new Date(c.datetime).toLocaleTimeString("en-US", {
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: true,
-            timeZone,
-          })}
+        <p className="text-brand-blue text-sm font-semibold mb-4">
+          <ClassTime
+            time={new Date(c.datetime).toLocaleTimeString("en-US", {
+              hour: "numeric",
+              minute: "2-digit",
+              hour12: true,
+              timeZone,
+            })}
+            type={c.class_type}
+          />
         </p>
         {!isCancelled && pushStatus !== "unsupported" && (() => {
           const key = pktTimeKey(c.datetime);

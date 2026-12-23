@@ -43,15 +43,39 @@ const ZoomAccess = () => {
     setClassesTry((n) => n + 1);
   };
 
-  // "Tue 10 Dec, 7:00 pm" in the visitor's own time.
-  const classTime = (iso) =>
-    new Date(iso).toLocaleString(undefined, {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
+  // Listed under their day ("Tuesday 10 December"), in the visitor's own
+  // time. A cancelled class can't be joined.
+  const classDays = [];
+  [...classes]
+    .filter((c) => c.status !== "cancelled")
+    .sort((a, b) => new Date(a.datetime) - new Date(b.datetime))
+    .forEach((c) => {
+      const day = new Date(c.datetime).toLocaleDateString(undefined, {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      });
+      const last = classDays[classDays.length - 1];
+      if (last?.day === day) last.classes.push(c);
+      else classDays.push({ day, classes: [c] });
+    });
+
+  // "7:00 pm / LIVE — Yoga with Miss Nukhba"
+  const classLabel = (c) => {
+    const time = new Date(c.datetime).toLocaleTimeString(undefined, {
       hour: "numeric",
       minute: "2-digit",
     });
+    const type =
+      c.class_type === "live"
+        ? " / LIVE"
+        : c.class_type === "recorded"
+          ? " / Recorded"
+          : "";
+    return `${time}${type} — ${c.type}${
+      c.trainer_ref?.name ? ` with ${c.trainer_ref.name}` : ""
+    }`;
+  };
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -135,15 +159,18 @@ const ZoomAccess = () => {
             <option value="">
               {loadingClasses
                 ? "Loading classes..."
-                : !classesFailed && classes.length === 0
+                : !classesFailed && classDays.length === 0
                   ? "No upcoming classes right now"
                   : "Select your class"}
             </option>
-            {classes.map((c) => (
-              <option key={c._id} value={c._id}>
-                {classTime(c.datetime)} — {c.type}
-                {c.trainer_ref?.name ? ` with ${c.trainer_ref.name}` : ""}
-              </option>
+            {classDays.map(({ day, classes: dayClasses }) => (
+              <optgroup key={day} label={day}>
+                {dayClasses.map((c) => (
+                  <option key={c._id} value={c._id}>
+                    {classLabel(c)}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
 
