@@ -11,7 +11,11 @@ import {
   calculatorSections,
   calculatorFaqs,
   calculatorSources,
+  calculatorReview,
 } from "../../content/calculator";
+import { reviewers } from "../../content/team";
+
+const reviewer = reviewers[calculatorReview.reviewedBy];
 
 const inputClass =
   "w-full border border-brand-blue/30 rounded-xl px-4 py-3 text-base text-brand-blue bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange";
@@ -209,6 +213,17 @@ const CalorieCalculator = () => {
           advice. Talk to your doctor before changing your diet if you have a
           health condition or a history of an eating disorder.
         </p>
+        {reviewer && (
+          <p className="mt-2 text-xs text-brand-blue/70 text-center">
+            Reviewed by{" "}
+            <Link
+              to="/about#dietitian"
+              className="font-semibold underline underline-offset-2 hover:text-brand-orange rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+            >
+              {reviewer.name}, {reviewer.credential}
+            </Link>
+          </p>
+        )}
       </section>
 
       <div className="max-w-3xl mx-auto px-6 pb-6 space-y-8">

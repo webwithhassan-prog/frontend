@@ -20,7 +20,7 @@ import { faqs, plansFaqs } from "../src/content/faq.js";
 import { programs } from "../src/content/programs.js";
 import { posts, postBySlug, postPath, sectionId, relatedPosts } from "../src/content/blog.js";
 import { goalLinks } from "../src/content/goals.js";
-import { calculatorIntro, calculatorSections, calculatorFaqs, calculatorSources } from "../src/content/calculator.js";
+import { calculatorIntro, calculatorSections, calculatorFaqs, calculatorSources, calculatorReview } from "../src/content/calculator.js";
 import { sourceList } from "../src/content/sources.js";
 import { dietitian, reviewers } from "../src/content/team.js";
 import { trainersIntro, trainersSections, trainersLinks, trainersFaqs } from "../src/content/trainers.js";
@@ -230,7 +230,7 @@ ${faqSection()}`,
 ${faqSection(plansFaqs)}`,
 
   "/calorie-calculator": () =>
-    `<p>${esc(calculatorIntro)}</p>${calculatorSections
+    `<p>${esc(calculatorIntro)}</p>${reviewers[calculatorReview.reviewedBy] ? `<p>Reviewed by ${esc(reviewers[calculatorReview.reviewedBy].name)}, ${esc(reviewers[calculatorReview.reviewedBy].credential)}</p>` : ""}${calculatorSections
       .map(
         (sec) =>
           `<h2>${esc(sec.heading)}</h2>${sec.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}${(sec.links || [])
@@ -526,11 +526,12 @@ const jsonLd = (path, meta, data) => {
   }
   if (path === "/" || path === "/plans") graph.push(...serviceNodes(data));
   const post = postForPath(path);
-  const reviewer = post && reviewers[post.reviewedBy];
+  const review = post || (path === "/calorie-calculator" ? calculatorReview : null);
+  const reviewer = review && reviewers[review.reviewedBy];
   if (reviewer) {
     // reviewedBy / lastReviewed belong on the page (schema.org WebPage).
     page.reviewedBy = { "@id": personId(reviewer) };
-    if (post.reviewed) page.lastReviewed = post.reviewed;
+    if (review.reviewed) page.lastReviewed = review.reviewed;
     graph.push(personNode(reviewer));
   }
   if (path === "/about") graph.push(personNode(dietitian));

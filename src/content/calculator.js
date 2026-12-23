@@ -36,6 +36,9 @@ export const calculatorSections = [
 
 export const calculatorSources = ["nhsObesity", "niceBmi"];
 
+// As on the guides: set only once she has read the current text.
+export const calculatorReview = { reviewedBy: "sobia-sadia", reviewed: "2026-12-23" };
+
 export const calculatorFaqs = [
   {
     q: "How many calories should a woman eat to lose weight?",

@@ -111,6 +111,8 @@ export const posts = [
     date: "2026-10-22",
     updated: "2026-12-23",
     author: "Fitness Zone Team",
+    reviewedBy: "sobia-sadia",
+    reviewed: "2026-12-23",
     program: ["/pcos-diet-plan", "PCOS, PCOD & thyroid diet plan"],
     sources: ["nhsPcos", "whoPcos", "pcosReview"],
     intro:
@@ -249,6 +251,8 @@ export const posts = [
     date: "2026-10-22",
     updated: "2026-12-23",
     author: "Fitness Zone Team",
+    reviewedBy: "sobia-sadia",
+    reviewed: "2026-12-23",
     program: ["/postpartum-weight-loss", "Postpartum weight loss program"],
     sources: ["eatrightBreastfeeding", "nichdBreastfeeding"],
     intro:
@@ -484,6 +488,8 @@ export const posts = [
     date: "2026-12-23",
     updated: "2026-12-23",
     author: "Fitness Zone Team",
+    reviewedBy: "sobia-sadia",
+    reviewed: "2026-12-23",
     program: ["/online-diet-plan", "Customized online diet plan"],
     sources: ["harvardPlate"],
     intro:
@@ -623,6 +629,8 @@ export const posts = [
     date: "2026-12-23",
     updated: "2026-12-23",
     author: "Fitness Zone Team",
+    reviewedBy: "sobia-sadia",
+    reviewed: "2026-12-23",
     program: ["/online-diet-plan", "Customized online diet plan"],
     sources: ["usda"],
     intro:
@@ -741,6 +749,8 @@ export const posts = [
     date: "2026-12-23",
     updated: "2026-12-23",
     author: "Fitness Zone Team",
+    reviewedBy: "sobia-sadia",
+    reviewed: "2026-12-23",
     program: ["/pcos-diet-plan", "PCOS, PCOD & thyroid diet plan"],
     sources: ["nhsLevothyroxine", "uclaThyroid"],
     intro:
@@ -848,6 +858,8 @@ export const posts = [
     date: "2026-12-23",
     updated: "2026-12-23",
     author: "Fitness Zone Team",
+    reviewedBy: "sobia-sadia",
+    reviewed: "2026-12-23",
     program: ["/home-workout-for-women", "Live home workouts for women"],
     sources: ["bhfBelly", "sydneySpot", "nhsActivity"],
     intro:
