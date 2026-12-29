@@ -6,7 +6,7 @@ const APPLIES_LABEL = {
   all: "all packages",
   dietplan: "Dietplan packages",
   workout: "Home Workout packages",
-  combo: "Both Combined packages",
+  combo: "Workout + Dietplan packages",
 };
 
 const pad = (n) => String(n).padStart(2, "0");

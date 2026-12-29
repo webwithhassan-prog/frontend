@@ -42,7 +42,7 @@ const steps = [
     icon: Route,
     n: "01",
     title: "Choose your path",
-    desc: "Pick a Dietplan, Home Workouts, or both — combine them for full support.",
+    desc: "Pick your Workout + Dietplan package — live classes and your own diet plan, in the length that suits you.",
   },
   {
     icon: CalendarCheck,
@@ -609,8 +609,7 @@ const Home = () => {
             Ready to Transform
           </h2>
           <p className="text-white/70 mb-8">
-            Pick your package — Dietplan, Home Workouts, or both — and start
-            this week.
+            Pick your Workout + Dietplan package and start this week.
           </p>
           <Button to="/plans">Explore Packages</Button>
         </div>

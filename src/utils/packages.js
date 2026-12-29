@@ -4,8 +4,8 @@
 const daysOf = (plans, type) =>
   plans.filter((p) => p.product_type === type).map((p) => p.duration_days);
 
-// Durations to show for a package type, shortest first. "Both Combined"
-// lists its own combo plans plus any duration where a dietplan and a
+// Durations to show for a package type, shortest first. "Workout + Dietplan"
+// (combo) lists its own plans plus any duration where a dietplan and a
 // workout plan both exist, since the packages page sums those two.
 export const durationsForType = (plans, type) => {
   let days = daysOf(plans, type);

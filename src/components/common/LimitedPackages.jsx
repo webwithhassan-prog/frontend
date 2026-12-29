@@ -5,7 +5,7 @@ import Button from "./Button";
 import { featuresFor } from "../../utils/packages";
 
 const TYPE_LABELS = {
-  combo: "Dietplan + Home Workouts",
+  combo: "Workout + Dietplan",
   dietplan: "Dietplan only",
   workout: "Home Workouts only",
 };

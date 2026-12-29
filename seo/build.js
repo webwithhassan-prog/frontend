@@ -60,7 +60,7 @@ const BEST_FIT = [
 const TYPE_NAMES = {
   dietplan: "Customized Dietplan",
   workout: "Home Workouts",
-  combo: "Both Combined (Dietplan + Home Workouts)",
+  combo: "Workout + Dietplan (customized diet plan and live home workouts)",
 };
 
 // Same fallbacks the packages page shows when a plan has no features set.
@@ -84,7 +84,7 @@ const DEFAULT_FEATURES = {
 };
 
 const STEPS = [
-  ["Choose your path", "Pick a Dietplan, Home Workouts, or both — combine them for full support."],
+  ["Choose your path", "Pick your Workout + Dietplan package — live classes and your own diet plan, in the length that suits you."],
   ["Get matched & scheduled", "We assign your trainer and set your timetable around your week."],
   ["Join your workout", "Join from your dashboard — no links to hunt for, no groups to scroll through."],
 ];

@@ -35,7 +35,7 @@ export const programs = {
         steps: [
           [
             "Choose your package",
-            "Pick a dietplan package length — longer packages include more 15-day plans.",
+            "Pick a package length — longer packages include more 15-day plans.",
           ],
           [
             "Share your health details",
@@ -61,7 +61,7 @@ export const programs = {
       {
         heading: "Diet plan and workouts together",
         paragraphs: [
-          "Want to work on food and exercise together? The Both Combined package pairs your customized diet plan with live online workout classes led by female trainers — one package, one price.",
+          "Want to work on food and exercise together? The Workout + Dietplan package pairs your customized diet plan with live online workout classes led by female trainers — one package, one price.",
         ],
         links: [
           ["See live online workout classes", "/online-workout-classes"],
@@ -154,11 +154,11 @@ export const programs = {
       {
         heading: "Pair your workouts with a diet plan",
         paragraphs: [
-          "Training works best alongside the right food. Add a customized diet plan with the Both Combined package — both in one package at one price.",
+          "Training works best alongside the right food. Add a customized diet plan with the Workout + Dietplan package — both in one package at one price.",
         ],
         links: [
           ["Learn about the customized diet plan", "/online-diet-plan"],
-          ["Compare packages and prices", "/plans?type=workout"],
+          ["Compare packages and prices", "/plans?type=combo"],
         ],
       },
     ],
@@ -210,7 +210,7 @@ export const programs = {
       },
       {
         heading: "Your postpartum weight loss plan",
-        lead: "The Both Combined package brings diet and exercise together in one plan.",
+        lead: "The Workout + Dietplan package brings diet and exercise together in one plan.",
         steps: [
           [
             "Share your health details",
@@ -236,7 +236,7 @@ export const programs = {
           "Every recovery is different — especially after a C-section. Start exercising once your doctor has cleared you, and tell us about your delivery and recovery so your plan can be built around it.",
         ],
         links: [
-          ["Compare combined packages", "/plans?type=combo"],
+          ["Compare packages and prices", "/plans?type=combo"],
           ["See class times in your timezone", "/timetable"],
         ],
       },
@@ -300,11 +300,11 @@ export const programs = {
         heading: "Home workouts to lose weight and belly fat",
         paragraphs: [
           "Abs and belly workouts are part of every week, but belly fat comes off as part of overall fat loss — which is why the classes mix strength, cardio and full-body training rather than endless crunches.",
-          "For steadier results, pair your home workouts with a customized diet plan built from the food you already eat at home: the Both Combined package gives you both at one price.",
+          "For steadier results, pair your home workouts with a customized diet plan built from the food you already eat at home: the Workout + Dietplan package gives you both at one price.",
         ],
         links: [
           ["Learn about the customized diet plan", "/online-diet-plan"],
-          ["Compare home workout packages", "/plans?type=workout"],
+          ["Compare packages and prices", "/plans?type=combo"],
         ],
       },
       {
@@ -325,7 +325,7 @@ export const programs = {
       },
       {
         q: "Can I lose belly fat with home workouts?",
-        a: "Abs and belly workouts are part of every week, and belly fat comes off as part of overall fat loss — from consistent full-body training together with the right food. The Both Combined package adds a customized diet plan to your workouts.",
+        a: "Abs and belly workouts are part of every week, and belly fat comes off as part of overall fat loss — from consistent full-body training together with the right food. The Workout + Dietplan package adds a customized diet plan to your workouts.",
       },
       {
         q: "Do I need to go to a gym?",
@@ -375,7 +375,7 @@ export const programs = {
         steps: [
           [
             "Choose your package",
-            "A diet plan on its own, or Both Combined with live home workouts.",
+            "Workout + Dietplan: your diet plan and live home workouts together, in the length that suits you.",
           ],
           [
             "Share your health details",
@@ -394,11 +394,10 @@ export const programs = {
       {
         heading: "Diet plus home workouts",
         paragraphs: [
-          "Regular exercise is widely recommended alongside diet for PCOS and thyroid-related weight gain. The Both Combined package adds live home workout classes with female trainers — 50–55 minutes, six days a week, suited to varying fitness levels.",
+          "Regular exercise is widely recommended alongside diet for PCOS and thyroid-related weight gain. The Workout + Dietplan package adds live home workout classes with female trainers — 50–55 minutes, six days a week, suited to varying fitness levels.",
         ],
         links: [
-          ["Compare combined packages", "/plans?type=combo"],
-          ["Diet plan only", "/plans?type=dietplan"],
+          ["Compare packages and prices", "/plans?type=combo"],
           ["See the live workout classes", "/online-workout-classes"],
         ],
       },
@@ -473,8 +472,7 @@ export const programs = {
         ],
         links: [
           ["See the live workout classes", "/online-workout-classes"],
-          ["Compare diet plan packages", "/plans?type=dietplan"],
-          ["Diet plan and workouts together", "/plans?type=combo"],
+          ["Compare packages and prices", "/plans?type=combo"],
         ],
       },
       {

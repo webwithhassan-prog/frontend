@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   Calculator,
+  Film,
   CalendarClock,
   ClipboardCheck,
   ClipboardList,
@@ -35,6 +36,11 @@ const DashboardQuickLinks = ({
       label: "Today's classes",
       icon: Video,
       anchor: "upcoming-classes",
+    },
+    hasWorkout && {
+      label: "Weekly recordings",
+      icon: Film,
+      anchor: "weekly-recordings",
     },
     onboardingPending && {
       label: "Day 1 form",

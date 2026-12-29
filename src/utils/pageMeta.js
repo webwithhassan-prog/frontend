@@ -19,7 +19,7 @@ export const pageMeta = {
   "/plans": {
     title: `Diet Plan & Home Workout Packages for Women | ${siteName}`,
     description:
-      "Compare diet plan, home workout and combined packages for women — several lengths, priced in your local currency. Pick your plan and start today.",
+      "Compare Workout + Dietplan packages for women: live classes and your own diet plan in one price, in several lengths and your local currency. Start today.",
   },
   "/about": {
     title: `About Us — Natural Nutrition for Women | ${siteName}`,
@@ -132,7 +132,7 @@ export const pageMeta = {
   },
   "/refund-policy": {
     title: `Refund Policy | ${siteName}`,
-    description: "Fitness Zone's refund and membership pause policy.",
+    description: "Fitness Zone's refund policy, and how freezing (pausing) a membership works.",
   },
   // Payment/invoice result pages: reached from checkout, never from search.
   "/pay": {

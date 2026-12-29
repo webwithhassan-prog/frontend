@@ -12,7 +12,7 @@ const RefundPolicy = () => {
         REFUND POLICY
       </motion.h1>
       <p className="text-brand-blue/60 text-sm mb-8">
-        Last updated: September 2026
+        Last updated: December 2026
       </p>
 
       <div className="space-y-8 text-brand-blue/80 text-sm leading-relaxed">
@@ -22,7 +22,7 @@ const RefundPolicy = () => {
           </h3>
           <p>
             Everything sold on this platform — Customized Diet Plans, Home
-            Workouts, the Ultimate Fitness Combo, E-Books, Courses, and any
+            Workouts, Workout + Dietplan packages, E-Books, Courses, and any
             custom payment arrangement made through a one-off invoice or
             payment link — is a digital, intangible service or asset managed
             directly by our platform. Unlike physical merchandise, these
@@ -110,18 +110,37 @@ const RefundPolicy = () => {
 
         <div>
           <h3 className="font-display text-brand-blue text-base mb-2">
-            4. Membership Pause & Extension Policy
+            4. Membership Freeze (Pause) & Extension Policy
           </h3>
           <p className="mb-2">
-            We provide a complimentary membership "Pause/Hold" feature to
-            accommodate unexpected emergencies, governed by strict
-            compliance protocols:
+            You can freeze your membership free of charge on packages of 90
+            days or longer. How many times depends on the length of your
+            package:
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
-              <strong>Advance Notice Required:</strong> If you need to pause
+              <strong>Freezes Allowed:</strong>
+              <ul className="list-disc pl-5 mt-2 space-y-1">
+                <li>1-year packages (365 days or more): 7 freezes.</li>
+                <li>Packages of 90 to 364 days: 3 freezes.</li>
+                <li>Packages shorter than 90 days: freezing is not available.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>How It Works:</strong> Message our support team on
+              WhatsApp and they will freeze your account. While it is frozen
+              your days stop counting and you can't join classes. When it is
+              resumed, the frozen days are added back to your package.
+            </li>
+            <li>
+              <strong>Counted Per Package:</strong> Each freeze counts as
+              one, however long it lasts. Unused freezes don't carry over to
+              your next package, which starts with its own number.
+            </li>
+            <li>
+              <strong>Advance Notice Required:</strong> If you need to freeze
               your plan, you must formally inform the support team before
-              your absence begins, stating the exact duration of the hold.
+              your absence begins, stating the exact duration of the freeze.
             </li>
             <li>
               <strong>Unnotified Absences:</strong> If you stop attending

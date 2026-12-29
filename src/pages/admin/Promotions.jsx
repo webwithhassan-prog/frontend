@@ -13,7 +13,7 @@ const appliesToLabels = {
   all: "All Packages",
   dietplan: "Dietplan Only",
   workout: "Workout Sessions Only",
-  combo: "Both Combined Only",
+  combo: "Workout + Dietplan Only",
 };
 
 // <input type="datetime-local"> works in the admin's own local time.
@@ -293,7 +293,7 @@ const OffersTab = () => {
               <option value="all">All Packages</option>
               <option value="dietplan">Dietplan Only</option>
               <option value="workout">Workout Sessions Only</option>
-              <option value="combo">Both Combined Only</option>
+              <option value="combo">Workout + Dietplan Only</option>
             </select>
           </div>
           <p className="text-xs text-brand-blue-light -mt-2">
@@ -598,7 +598,7 @@ const CouponsTab = () => {
               <option value="all">All Packages</option>
               <option value="dietplan">Dietplan Only</option>
               <option value="workout">Workout Sessions Only</option>
-              <option value="combo">Both Combined Only</option>
+              <option value="combo">Workout + Dietplan Only</option>
             </select>
           </div>
 

@@ -24,7 +24,7 @@ import LimitedPackages from "./LimitedPackages";
 const TYPE_LABELS = {
   dietplan: "Customized Dietplan",
   workout: "Home Workouts",
-  combo: "Both Combined",
+  combo: "Workout + Dietplan",
 };
 
 // Offer discount only — the coupon field lives on the packages page.
@@ -285,11 +285,10 @@ const ComboPlans = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              DIETPLAN + HOME WORKOUTS
+              WORKOUT + DIETPLAN
             </motion.h2>
             <p className="text-brand-blue/70 text-center max-w-xl mx-auto mb-4">
-              Both combined — your meals and your workouts, planned together in one
-              package.
+              Your workouts and your meals, planned together in one package.
             </p>
             <div className="flex justify-center mb-4">
               <CurrencySwitcher />
@@ -384,7 +383,7 @@ const ComboPlans = () => {
               planIds={[manualPayFor.plan._id]}
               itemLabel={
                 manualPayFor.itemLabel ||
-                `Both Combined (${manualPayFor.plan.duration_days} Days)`
+                `Workout + Dietplan (${manualPayFor.plan.duration_days} Days)`
               }
               amountLabel={manualPayFor.amountLabel}
               currencyCode={currency.code}

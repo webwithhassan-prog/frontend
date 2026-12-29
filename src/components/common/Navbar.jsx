@@ -26,14 +26,11 @@ import useLockBodyScroll from "../../hooks/useLockBodyScroll";
 const programOptions = [
   { label: "Post-Partum", href: "/postpartum-weight-loss" },
   { label: "PCOS-PCOD Thyroid", href: "/plans?type=combo" },
-  { label: "Menopause & Insulin Resistance", href: "/plans?type=dietplan" },
+  { label: "Menopause & Insulin Resistance", href: "/plans?type=combo" },
 ];
 
 const packageOptions = [
-  { label: "Both Combined", type: "combo" },
-  { label: "Customized Dietplan Only", type: "dietplan" },
-  { label: "Live Workouts Only", type: "workout" },
-  
+  { label: "Workout + Dietplan", type: "combo" },
 ];
 
 const navLinks = [

@@ -52,7 +52,8 @@ const formatDate = (date) =>
 // Where access would end after adding `days` — counted from the current
 // expiry, or from today if that's already passed (same rule as the server).
 const expiryAfter = (client, days) => {
-  const now = new Date();
+  // A frozen client's days stand still at the moment they were frozen.
+  const now = client.frozen_at ? new Date(client.frozen_at) : new Date();
   const current = client.access_expires_at
     ? new Date(client.access_expires_at)
     : null;
@@ -75,6 +76,63 @@ const countryCodeToFlag = (code) =>
   code
     ?.toUpperCase()
     .replace(/./g, (char) => String.fromCodePoint(127397 + char.charCodeAt(0)));
+
+// The freeze column of one client: how many freezes their plan still has
+// (the policy itself is in the backend's utils/freezePolicy.js).
+const FreezeControl = ({ client, busy, onFreeze, onResume, onSetPlan }) => {
+  const noteClass = "text-[11px] leading-tight text-brand-blue-light whitespace-nowrap";
+
+  if (client.status !== "active") {
+    return (
+      <div className="shrink-0 flex flex-col items-start gap-1">
+        <button
+          onClick={onResume}
+          disabled={busy}
+          className="text-xs font-semibold px-3 py-1.5 rounded-full bg-green-100 text-green-700 hover:bg-green-200 transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+        >
+          Resume
+        </button>
+        {client.status === "paused" && client.frozen_at && (
+          <span className={noteClass}>
+            Since {formatDate(new Date(client.frozen_at))}
+          </span>
+        )}
+      </div>
+    );
+  }
+
+  const { plan_days: planDays, limit, left } = client.freeze || {};
+  if (client.freeze && planDays === null) {
+    return (
+      <div className="shrink-0 flex flex-col items-start gap-1">
+        <button
+          onClick={onSetPlan}
+          className="text-xs font-semibold px-3 py-1.5 rounded-full bg-brand-blue-pale text-brand-blue hover:bg-brand-blue-pale/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+        >
+          Set plan
+        </button>
+        <span className={noteClass}>needed to freeze</span>
+      </div>
+    );
+  }
+
+  return (
+    <div className="shrink-0 flex flex-col items-start gap-1">
+      <button
+        onClick={onFreeze}
+        disabled={busy || !left}
+        className="text-xs font-semibold px-3 py-1.5 rounded-full bg-yellow-100 text-yellow-700 hover:bg-yellow-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+      >
+        Freeze
+      </button>
+      {client.freeze && (
+        <span className={noteClass}>
+          {limit ? `${left} of ${limit} left` : `Not on ${planDays} days`}
+        </span>
+      )}
+    </div>
+  );
+};
 
 const sortAccessors = {
   name: (c) => (c.name || "").toLowerCase(),
@@ -249,6 +307,8 @@ const Enrollments = () => {
   // for diet-plan clients so their plan quota can grow with their access.
   const [extendForm, setExtendForm] = useState(null);
   const [extending, setExtending] = useState(false);
+  // The client being frozen or resumed right now.
+  const [freezingId, setFreezingId] = useState(null);
   // The client open in the "Edit details" dialog.
   const [editingClient, setEditingClient] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -377,17 +437,28 @@ const Enrollments = () => {
     fetchClients();
   }, []);
 
-  const handleFreeze = async (id) => {
+  const handleFreeze = async (client) => {
+    const { used = 0, limit, plan_days: planDays } = client.freeze || {};
+    const ok = window.confirm(
+      `Freeze ${client.name}?${
+        limit ? ` This is freeze ${used + 1} of ${limit} on their ${planDays}-day plan.` : ""
+      }\n\nTheir days stop counting, and they can't join classes until you resume them.`,
+    );
+    if (!ok) return;
+    setFreezingId(client._id);
     try {
-      await api.put(`/clients/${id}/freeze`);
+      await api.put(`/clients/${client._id}/freeze`);
       toast.success("Client frozen — their days stop counting until resumed");
-      fetchClients();
+      await fetchClients();
     } catch (err) {
       toast.error(getErrorMessage(err, "Failed to freeze client"));
+    } finally {
+      setFreezingId(null);
     }
   };
 
   const handleResume = async (id) => {
+    setFreezingId(id);
     try {
       const res = await api.put(`/clients/${id}/resume`);
       const back = res.data?.days_given_back || 0;
@@ -396,9 +467,11 @@ const Enrollments = () => {
           ? `Client resumed — ${back} frozen day${back === 1 ? "" : "s"} added back`
           : "Client resumed",
       );
-      fetchClients();
+      await fetchClients();
     } catch (err) {
       toast.error(getErrorMessage(err, "Failed to resume client"));
+    } finally {
+      setFreezingId(null);
     }
   };
 
@@ -784,21 +857,13 @@ const Enrollments = () => {
                   </td>
                   <td className="py-3 px-2">
                     <div className="flex items-center gap-2 flex-nowrap">
-                      {client.status === "active" ? (
-                        <button
-                          onClick={() => handleFreeze(client._id)}
-                          className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-yellow-100 text-yellow-700 hover:bg-yellow-200 transition-colors"
-                        >
-                          Freeze
-                        </button>
-                      ) : (
-                        <button
-                          onClick={() => handleResume(client._id)}
-                          className="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-green-100 text-green-700 hover:bg-green-200 transition-colors"
-                        >
-                          Resume
-                        </button>
-                      )}
+                      <FreezeControl
+                        client={client}
+                        busy={freezingId === client._id}
+                        onFreeze={() => handleFreeze(client)}
+                        onResume={() => handleResume(client._id)}
+                        onSetPlan={() => openEdit(client)}
+                      />
 
                       <input
                         type="number"

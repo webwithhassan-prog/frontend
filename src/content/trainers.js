@@ -41,7 +41,7 @@ export const trainersSections = [
 export const trainersLinks = [
   ["See class times in your timezone", "/timetable"],
   ["About the live online classes", "/online-workout-classes"],
-  ["Home workout packages", "/plans?type=workout"],
+  ["Packages and prices", "/plans?type=combo"],
 ];
 
 export const trainersFaqs = [

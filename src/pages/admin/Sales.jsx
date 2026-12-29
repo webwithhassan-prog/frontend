@@ -6,6 +6,7 @@ import autoTable from "jspdf-autotable";
 import api from "../../services/api";
 import Card from "../../components/common/Card";
 import SkeletonTable from "../../components/common/SkeletonTable";
+import LoadError from "../../components/common/LoadError";
 import { useCurrency } from "../../context/CurrencyContext";
 import logo from "../../assets/logo.jpeg";
 
@@ -67,17 +68,24 @@ const Sales = () => {
   const [searchResults, setSearchResults] = useState(null);
   const [loading, setLoading] = useState(true);
   const [searching, setSearching] = useState(false);
+  // Shown as such: a failed load used to look like a month without sales,
+  // and the totals like £0.
+  const [summaryFailed, setSummaryFailed] = useState(false);
+  const [failedSearch, setFailedSearch] = useState(null); // { month, category }
   const { currencies } = useCurrency();
 
   const symbolFor = (code) =>
     currencies.find((c) => c.code === code)?.symbol || `${code || "INR"} `;
 
   const fetchSummary = async () => {
+    setLoading(true);
+    setSummaryFailed(false);
     try {
       const res = await api.get("/sales/summary");
       setSummary(res.data);
     } catch (err) {
       console.error(err);
+      setSummaryFailed(true);
     } finally {
       setLoading(false);
     }
@@ -86,6 +94,7 @@ const Sales = () => {
   // One calendar month (Pakistan time) of website card payments.
   const loadMonth = async (nextMonth, nextCategory) => {
     setSearching(true);
+    setFailedSearch(null);
     try {
       const params = {};
       if (nextMonth) params.month = nextMonth;
@@ -95,6 +104,7 @@ const Sales = () => {
       setMonth(res.data.month);
     } catch (err) {
       console.error(err);
+      setFailedSearch({ month: nextMonth, category: nextCategory });
     } finally {
       setSearching(false);
     }
@@ -242,11 +252,13 @@ const Sales = () => {
           <p className="text-3xl font-bold text-brand-blue">
             {loading ? (
               <span className="inline-block h-8 w-32 rounded bg-brand-blue-pale animate-pulse" />
+            ) : summaryFailed ? (
+              "—"
             ) : (
               `£${summary.daily_total_settled.toLocaleString("en-GB", { maximumFractionDigits: 2 })}`
             )}
           </p>
-          {!loading && (
+          {!loading && !summaryFailed && (
             <p className="text-brand-blue-light text-xs mt-1">
               ₹{summary.daily_total.toLocaleString("en-IN")} base price
             </p>
@@ -259,11 +271,13 @@ const Sales = () => {
           <p className="text-3xl font-bold text-brand-blue">
             {loading ? (
               <span className="inline-block h-8 w-32 rounded bg-brand-blue-pale animate-pulse" />
+            ) : summaryFailed ? (
+              "—"
             ) : (
               `£${summary.monthly_total_settled.toLocaleString("en-GB", { maximumFractionDigits: 2 })}`
             )}
           </p>
-          {!loading && (
+          {!loading && !summaryFailed && (
             <p className="text-brand-blue-light text-xs mt-1">
               ₹{summary.monthly_total.toLocaleString("en-IN")} base price
             </p>
@@ -284,6 +298,7 @@ const Sales = () => {
             Month
             <select
               value={month}
+              disabled={searching || !month}
               onChange={(e) => loadMonth(e.target.value, category)}
               className="border border-brand-blue-pale rounded-lg px-4 py-3 text-sm font-normal bg-white focus:outline-none focus:ring-2 focus:ring-brand-orange"
             >
@@ -298,6 +313,7 @@ const Sales = () => {
             Category
             <select
               value={category}
+              disabled={searching}
               onChange={(e) => {
                 setCategory(e.target.value);
                 loadMonth(month, e.target.value);
@@ -317,7 +333,17 @@ const Sales = () => {
 
       {searching && <SkeletonTable columns={4} rows={5} />}
 
-      {searchResults && !searching && (
+      {failedSearch && !searching && (
+        <LoadError
+          what="the sales"
+          onRetry={() => {
+            if (summaryFailed) fetchSummary();
+            loadMonth(failedSearch.month, failedSearch.category);
+          }}
+        />
+      )}
+
+      {searchResults && !searching && !failedSearch && (
         <Card className="overflow-x-auto">
           <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
             <p className="text-brand-blue font-semibold">

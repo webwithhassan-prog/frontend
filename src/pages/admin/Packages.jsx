@@ -65,7 +65,7 @@ const limitedStatus = (plan) => {
 const productTypes = [
   { value: "dietplan", label: "Customized Dietplan" },
   { value: "workout", label: "Home Workouts" },
-  { value: "combo", label: "Both Combined" },
+  { value: "combo", label: "Workout + Dietplan" },
 ];
 
 // Quick picks only — the duration field takes any whole number of days.
@@ -89,7 +89,7 @@ const sections = [
   },
   {
     type: "combo",
-    title: "Both Combined",
+    title: "Workout + Dietplan",
     showDietPlans: true,
     empty: "No dedicated combo packages yet.",
     note:

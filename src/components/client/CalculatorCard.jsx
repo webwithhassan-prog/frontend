@@ -38,8 +38,8 @@ const CalculatorCard = ({ hasDietplan }) => (
         compact
         cta={
           hasDietplan ? null : (
-            <Button to="/plans?type=dietplan" size="sm">
-              See diet plan packages
+            <Button to="/plans" size="sm">
+              See packages
             </Button>
           )
         }

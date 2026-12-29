@@ -30,7 +30,7 @@ export const faqs = [
   {
     q: "Which package should I choose?",
     onPlans: true,
-    a: "Choose Customized Dietplan for nutrition, Home Workouts for live classes, or Both Combined to get both in one package at one price. Packages come in several lengths, and longer packages usually work out cheaper per day.",
+    a: "The Workout + Dietplan package gives you your customized diet plan and the live workout classes together at one price, so the choice is how long to join for. It comes in several lengths, and longer packages usually work out cheaper per day.",
   },
   {
     q: "How can I pay?",

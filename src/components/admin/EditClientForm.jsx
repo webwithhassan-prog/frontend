@@ -45,6 +45,7 @@ const EditClientForm = ({ client, onSaved, onCancel }) => {
     diet_plans_total: String(client.diet_plans_total ?? 0),
     diet_plans_used: String(client.diet_plans_used ?? 0),
     onboarding_completed: !!client.onboarding_completed,
+    plan_days: String(client.freeze?.manual_days ?? ""),
   });
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
@@ -64,10 +65,16 @@ const EditClientForm = ({ client, onSaved, onCancel }) => {
         ...form,
         diet_plans_total: Number(form.diet_plans_total || 0),
         diet_plans_used: Number(form.diet_plans_used || 0),
-        // End of the chosen day, so the client keeps that whole day.
-        access_expires_at: form.access_expires_at
-          ? new Date(`${form.access_expires_at}T23:59:59`).toISOString()
-          : null,
+        plan_days: form.plan_days || null,
+        // Only when changed: sending the old date back would undo the days
+        // that resuming a frozen client gives them. End of the chosen day,
+        // so the client keeps that whole day.
+        access_expires_at:
+          form.access_expires_at === toDateInput(client.access_expires_at)
+            ? undefined
+            : form.access_expires_at
+              ? new Date(`${form.access_expires_at}T23:59:59`).toISOString()
+              : null,
       });
       toast.success(`${form.name.trim() || "Client"} updated`);
       onSaved();
@@ -160,6 +167,29 @@ const EditClientForm = ({ client, onSaved, onCancel }) => {
           />
         </Field>
       </div>
+
+      <Field
+        label="Plan length in days"
+        hint={`${
+          client.freeze?.plan_days && !client.freeze.manual_days
+            ? `Known from their purchase: ${client.freeze.plan_days} days. Fill in only to change it. `
+            : "For clients added by hand. "
+        }Freezes allowed: 3 from 90 days, 7 from 365 days, none below 90.`}
+      >
+        <input
+          type="number"
+          min="1"
+          max="3650"
+          step="1"
+          inputMode="numeric"
+          value={form.plan_days}
+          onChange={set("plan_days")}
+          placeholder={
+            client.freeze?.plan_days ? String(client.freeze.plan_days) : "e.g. 90"
+          }
+          className={`${fieldClass} tabular-nums`}
+        />
+      </Field>
 
       <fieldset>
         <legend className="block text-sm font-semibold text-brand-blue mb-1.5">

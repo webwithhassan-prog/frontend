@@ -552,7 +552,7 @@ const Profile = () => {
   // workout-only client sees classes, not diet forms. A combo client (both
   // flags true) sees everything — nothing here needs a separate branch.
   // Diet features (weekly follow-up, Day 1 form, check-in reminders) are for
-  // Dietplan and Both Combined clients while their plan runs — not
+  // Dietplan and Workout + Dietplan clients while their plan runs — not
   // workout-only clients, and not once it has expired or is frozen. The
   // flag alone stayed on after expiry, so the follow-up kept showing.
   const boughtDietplan = !!client?.has_dietplan;
@@ -801,7 +801,7 @@ const Profile = () => {
             })}
           </div>
 
-          {/* Upcoming classes + daily log + recorded gallery — workout clients only */}
+          {/* Upcoming classes + daily log + weekly recordings — workout clients only */}
           {hasWorkout && (
             <>
               <div id="upcoming-classes" className="mb-1">
@@ -822,7 +822,7 @@ const Profile = () => {
                     join your home workouts.
                   </p>
                   <Button onClick={() => navigate("/plans?type=workout")}>
-                    View Workout Packages
+                    View Packages
                   </Button>
                 </Card>
               ) : allClassesDone ? (
@@ -847,15 +847,17 @@ const Profile = () => {
                 </>
               )}
 
-              {/* Recorded Gallery — weekly session recordings, separate
-                  from the Recorded Content below */}
-              <h2 className="font-display text-lg text-brand-blue mb-4">
-                RECORDED GALLERY
+              {/* Weekly session recordings ("Recorded Gallery" in admin),
+                  separate from the Recorded Content below */}
+              <h2
+                id="weekly-recordings"
+                className="font-display text-lg text-brand-blue mb-4 scroll-mt-24"
+              >
+                WEEKLY RECORDINGS
               </h2>
               {recordedGallery.length === 0 ? (
                 <p className="text-brand-blue/70 mb-12">
-                  No session recordings yet — check back after this week's
-                  classes.
+                  No recordings yet — check back after this week's classes.
                 </p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
@@ -1607,7 +1609,7 @@ const Profile = () => {
             Tell other women how Fitness Zone has helped you — approved
             reviews appear on our Success Stories page.
           </p>
-          <ReviewCard />
+          <ReviewCard client={client} classes={allUpcomingClasses} />
         </>
       )}
 

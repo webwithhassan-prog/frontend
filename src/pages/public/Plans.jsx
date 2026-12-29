@@ -27,21 +27,22 @@ import LimitedPackages from "../../components/common/LimitedPackages";
 const packageLabels = {
   dietplan: "Customized Dietplan",
   workout: "Home Workouts",
-  combo: "Both Combined",
+  combo: "Workout + Dietplan",
 };
 
-// Both Combined first: it's what most clients buy, and the page used to
+// Workout + Dietplan first: it's what most clients buy, and the page used to
 // open on Dietplan — a client meaning to buy the combo paid for a 90-day
-// Dietplan card that looked almost the same.
+// Dietplan card that looked almost the same. A type with nothing on sale
+// has no tab, and with only one type there are no tabs at all.
 const packageTabs = [
-  { type: "combo", label: "Both Combined" },
+  { type: "combo", label: "Workout + Dietplan" },
   { type: "dietplan", label: "Dietplan" },
   { type: "workout", label: "Home Workouts" },
 ];
 
 // Says on every card exactly what it includes.
 const cardTypeLabels = {
-  combo: "Dietplan + Home Workouts",
+  combo: "Workout + Dietplan",
   dietplan: "Dietplan only",
   workout: "Home Workouts only",
 };
@@ -71,7 +72,15 @@ const Plans = () => {
   const [, setOfferEnded] = useState(0);
   const [activeCard, setActiveCard] = useState(0);
 
-  const selectedType = searchParams.get("type") || "combo";
+  // Links to a type that isn't on sale (an old link, a locked service on the
+  // dashboard) show the Workout + Dietplan packages instead of an empty page.
+  const tabs = packageTabs.filter(
+    (tab) => durationsForType(plans, tab.type).length > 0,
+  );
+  const requestedType = searchParams.get("type");
+  const selectedType = tabs.some((tab) => tab.type === requestedType)
+    ? requestedType
+    : "combo";
 
   // Which manual (non-Stripe) payment methods, if any, apply to the
   // country tied to the client's currently-selected currency — entirely
@@ -132,7 +141,7 @@ const Plans = () => {
     // A dedicated combo plan (its own price + features) takes priority;
     // falling back to summing Dietplan + Workout keeps older durations
     // working before a combo price is set for them — but only when both
-    // halves exist, or a lone dietplan would be sold as "Both Combined".
+    // halves exist, or a lone dietplan would be sold as "Workout + Dietplan".
     if (selectedType === "combo") {
       if (combo) return [combo];
       return dietplan && workout ? [dietplan, workout] : [];
@@ -166,7 +175,7 @@ const Plans = () => {
     setCouponChecking(true);
     setCouponError("");
     try {
-      // Exactly the plans this tab sells — on Both Combined that's the
+      // Exactly the plans this tab sells — on Workout + Dietplan that's the
       // combo plan where one exists, not the separate Dietplan/Workout
       // plans (checking those let a Dietplan-only coupon say "applied"
       // while the combo price didn't change).
@@ -443,32 +452,35 @@ const Plans = () => {
           {packageLabels[selectedType]?.toUpperCase() || "PACKAGES"}
         </motion.h1>
         <p className="text-brand-blue/70 text-center mb-4">
-          Customized diet plans, live online workout classes, or both combined —
-          choose the length that works for you.
+          {tabs.length > 1
+            ? "Customized diet plans, live online workout classes, or both together — choose the length that works for you."
+            : "Live online workout classes and your own customized diet plan in one package — choose the length that works for you."}
         </p>
         <div className="flex justify-center mb-6">
           <CurrencySwitcher />
         </div>
 
-        <div className="flex justify-center gap-2 mb-8 flex-wrap">
-          {packageTabs.map((tab) => (
-            <button
-              key={tab.type}
-              onClick={() => {
-                setSearchParams({ type: tab.type });
-                setActiveCard(0);
-                setJumpTo(null);
-              }}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
-                selectedType === tab.type
-                  ? "bg-brand-blue text-white"
-                  : "bg-brand-blue-pale text-brand-blue hover:bg-brand-blue-pale/70"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        {tabs.length > 1 && (
+          <div className="flex justify-center gap-2 mb-8 flex-wrap">
+            {tabs.map((tab) => (
+              <button
+                key={tab.type}
+                onClick={() => {
+                  setSearchParams({ type: tab.type });
+                  setActiveCard(0);
+                  setJumpTo(null);
+                }}
+                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
+                  selectedType === tab.type
+                    ? "bg-brand-blue text-white"
+                    : "bg-brand-blue-pale text-brand-blue hover:bg-brand-blue-pale/70"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="max-w-sm mx-auto mb-14">
           {appliedCoupon ? (
