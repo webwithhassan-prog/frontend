@@ -17,6 +17,7 @@ import { Link, useNavigate } from "react-router-dom";
 import api from "../../services/api";
 import Card from "../../components/common/Card";
 import Loader from "../../components/common/Loader";
+import LoadError from "../../components/common/LoadError";
 import Button from "../../components/common/Button";
 import FormImageActions from "../../components/client/FormImageActions";
 import ReviewCard from "../../components/client/ReviewCard";
@@ -622,6 +623,16 @@ const Profile = () => {
     <div>
       {loading ? (
         <Loader />
+      ) : !client ? (
+        // The profile didn't load. The dashboard below would show every
+        // service as locked, as if the package had been lost.
+        <LoadError
+          what="your dashboard"
+          onRetry={() => {
+            setLoading(true);
+            fetchData();
+          }}
+        />
       ) : (
         <>
           {pendingManualPayments.length > 0 && (
@@ -1681,7 +1692,7 @@ const Profile = () => {
         </form>
       </Card>
 
-      {!loading && !hasLibrary && (
+      {!loading && client && !hasLibrary && (
         <>
           <h2
             id="my-ebooks"

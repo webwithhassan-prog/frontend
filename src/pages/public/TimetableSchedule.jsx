@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import Card from "../../components/common/Card";
 import ClassTime from "../../components/common/ClassTime";
+import LoadError from "../../components/common/LoadError";
 import TimeZonePicker from "../../components/common/TimeZonePicker";
 import { useTimeZone } from "../../context/TimeZoneContext";
 import { placeName } from "../../utils/timezones";
@@ -57,6 +58,8 @@ const TimetableSchedule = () => {
   const [timeSlots, setTimeSlots] = useState([]);
   const [pickedDay, setPickedDay] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0); // "Try again" loads once more
   // Shared with the client dashboard (TimeZoneContext): the device's zone
   // unless the visitor picked another.
   const { timeZone } = useTimeZone();
@@ -73,12 +76,19 @@ const TimetableSchedule = () => {
         setTimeSlots(timeSlotsRes.data);
       } catch (err) {
         console.error(err);
+        setLoadFailed(true);
       } finally {
         setLoading(false);
       }
     };
     fetchSchedule();
-  }, []);
+  }, [attempt]);
+
+  const retryLoad = () => {
+    setLoading(true);
+    setLoadFailed(false);
+    setAttempt((n) => n + 1);
+  };
 
   // Wall-clock hour/minute of a slot in the selected timezone.
   const localParts = (hour, minute) => {
@@ -178,6 +188,8 @@ const TimetableSchedule = () => {
 
       {loading ? (
         <p className="text-center text-brand-blue/70">Loading schedule...</p>
+      ) : loadFailed ? (
+        <LoadError what="the class times" onRetry={retryLoad} />
       ) : (
         <>
           <div className="flex items-baseline justify-between gap-3 mb-3">

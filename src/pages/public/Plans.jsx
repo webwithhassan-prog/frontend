@@ -7,6 +7,7 @@ import api from "../../services/api";
 import Button from "../../components/common/Button";
 import Card from "../../components/common/Card";
 import Loader from "../../components/common/Loader";
+import LoadError from "../../components/common/LoadError";
 import { trackEvent } from "../../utils/analytics";
 import { useCurrency } from "../../context/CurrencyContext";
 import CurrencySwitcher from "../../components/common/CurrencySwitcher";
@@ -50,6 +51,8 @@ const Plans = () => {
   // Limited-time packages get their own section, outside the duration cards.
   const [limitedPlans, setLimitedPlans] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0); // "Try again" loads once more
   const [checkingOutDuration, setCheckingOutDuration] = useState(null);
   const [error, setError] = useState("");
   const [searchParams, setSearchParams] = useSearchParams();
@@ -99,12 +102,19 @@ const Plans = () => {
         setLimitedPlans(res.data.filter((p) => p.is_limited));
       } catch (err) {
         console.error(err);
+        setLoadFailed(true);
       } finally {
         setLoading(false);
       }
     };
     fetchPlans();
-  }, []);
+  }, [attempt]);
+
+  const retryLoad = () => {
+    setLoading(true);
+    setLoadFailed(false);
+    setAttempt((n) => n + 1);
+  };
 
   const getSelectionForDuration = (duration) => {
     const dietplan = plans.find(
@@ -542,6 +552,8 @@ const Plans = () => {
           <div className="min-h-[600px]">
             <Loader />
           </div>
+        ) : loadFailed ? (
+          <LoadError what="the packages" onRetry={retryLoad} />
         ) : durations.length === 0 ? (
           <p className="text-center text-brand-blue/60">
             No {packageLabels[selectedType] || ""} packages are available right

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { BookOpen, GraduationCap, Video } from "lucide-react";
 import api from "../../services/api";
 import Loader from "../../components/common/Loader";
+import LoadError from "../../components/common/LoadError";
 import Button from "../../components/common/Button";
 import { useCurrency } from "../../context/CurrencyContext";
 import CurrencySwitcher from "../../components/common/CurrencySwitcher";
@@ -48,6 +49,8 @@ const EBooks = () => {
   const [ebooks, setEbooks] = useState([]);
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0); // "Try again" loads once more
   const [buyingId, setBuyingId] = useState(null);
   // The e-book / course whose details are open: { type, item }.
   const [viewing, setViewing] = useState(null);
@@ -68,12 +71,19 @@ const EBooks = () => {
         setCourses(coursesRes.data);
       } catch (err) {
         console.error(err);
+        setLoadFailed(true);
       } finally {
         setLoading(false);
       }
     };
     fetchAll();
-  }, []);
+  }, [attempt]);
+
+  const retryLoad = () => {
+    setLoading(true);
+    setLoadFailed(false);
+    setAttempt((n) => n + 1);
+  };
 
   // Which manual (non-Stripe) payment methods, if any, apply to the
   // country tied to the client's currently-selected currency — entirely
@@ -154,6 +164,8 @@ const EBooks = () => {
 
       {loading ? (
         <Loader />
+      ) : loadFailed ? (
+        <LoadError what="the e-books and courses" onRetry={retryLoad} />
       ) : (
         <>
           {ebooks.length > 0 && (
